@@ -1051,8 +1051,8 @@ h1, h2, h3 {
 .card, .service, .member, .founder, .info, .form, .cta, .step, .photo-frame, .success {
   animation: rise 0.8s ease backwards;
 }
-.grid-3 > :nth-child(1), .members > :nth-child(1) { animation-delay: 0.1s; }
-.grid-3 > :nth-child(2), .members > :nth-child(2) { animation-delay: 0.25s; }
+.grid-3 > :nth-child(1), .members > :nth-child(1) { animation-delay: 0.4s; }
+.grid-3 > :nth-child(2), .members > :nth-child(2) { animation-delay: 0.35s; }
 .grid-3 > :nth-child(3), .members > :nth-child(3) { animation-delay: 0.4s; }
 .grid-3 > :nth-child(4), .members > :nth-child(4) { animation-delay: 0.55s; }
 .grid-3 > :nth-child(5) { animation-delay: 0.7s; }
