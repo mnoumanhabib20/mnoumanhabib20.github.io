@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="4.5s" begin="1.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+<polygon points="40,6 68,20 68,52 40,74 12,52 12,20" fill="#5f9bff"/>
+<polygon points="40,6 68,20 40,34 12,20" fill="#a9ccff"/>
+<polygon points="12,20 40,34 40,74 12,52" fill="#3c78f0"/>
+<polygon points="68,20 40,34 40,74 68,52" fill="#2c5bd0"/>
+</g></svg>

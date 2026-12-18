@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | NouVix</title>
+  <meta name="description" content="NouVix is a software house founded by M Nouman Habib in Islamabad.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <!-- One CSS file styles every page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav glass">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="NouVix logo">
+      <span>NouVix</span>
+    </a>
+
+    <!-- 3-line button (only visible on phones) -->
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a class="btn-small" href="contact.html">Let's Talk</a></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- Left side: animated picture. Right side: text. -->
+    <section class="section split">
+      <!-- Animated laptop SVG made for this page: it shows the NouVix story,
+           mission, tech stack, how we work and our projects -->
+      <div class="hero-art">
+        <img class="orbit" src="assets/svg/hero-orbit.svg" alt="">
+        <img class="float f-dots" src="assets/svg/hero-dots.svg" alt="">
+        <img class="laptop" src="assets/svg/about-laptop.svg" alt="Animated laptop showing the NouVix About Us page, mission, tech stack and how we work">
+        <img class="float f-gem" src="assets/svg/hero-gem.svg" alt="">
+        <img class="float f-star" src="assets/svg/hero-star.svg" alt="">
+      </div>
+      <div>
+        <h2>About <span class="blue">Us</span></h2>
+        <p class="about-title">Turning ideas into reality</p>
+        <p>NouVix is a software house founded by M Nouman Habib in Islamabad, built around one goal: making life easier through well-crafted software. We design and build web apps, student tools and AI-powered products, from scanners that explain what is inside a product, to dashboards that help students study, to attendance systems any department can use.</p>
+        <p>Our work combines clean code and responsive design with a practical focus on machine learning and data science, because good software should be useful first and beautiful second.</p>
+        <div class="pills">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>C++</span>
+          <span>Responsive Design</span><span>Creative UI</span><span>AI &amp; ML</span><span>Problem Solving</span>
+        </div>
+        <a class="btn" href="projects.html">See Our Work &rarr;</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">How We Work</h2>
+      <p class="subtitle">Every NouVix project follows three simple steps</p>
+      <div class="grid-3">
+        <div class="step glass"><div class="num">1</div><h3>Plan</h3><p>We listen to the idea, decide what to build and who will use it.</p></div>
+        <div class="step glass"><div class="num">2</div><h3>Build</h3><p>We write clean code and design a simple, friendly interface.</p></div>
+        <div class="step glass"><div class="num">3</div><h3>Test and Launch</h3><p>We test on phones and computers, fix problems, then go live.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ==========
+       The footer is an SVG picture (assets/svg/footer-*.svg).
+       Only the words Home, Projects, Team, About Us and Contact Us inside it are links.
+       We use two pictures: a wide one for computers and a tall one for phones. -->
+  <footer class="footer">
+    <div class="footer-box footer-desktop">
+      <object data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
+        <p class="footer-fallback">&copy; 2026 NouVix |
+          <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
+          <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
+      </object>
+    </div>
+    <div class="footer-box footer-mobile">
+      <object data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
+        <p class="footer-fallback">&copy; 2026 NouVix |
+          <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
+          <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
+      </object>
+    </div>
+  </footer>
+
+  <!-- The only JavaScript: opens the menu on phones -->
+  <script src="script.js"></script>
+</body>
+</html>

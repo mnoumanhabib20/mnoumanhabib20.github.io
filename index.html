@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | NouVix</title>
+  <meta name="description" content="NouVix is a software house founded by M Nouman Habib. We build modern web and AI products.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <!-- One CSS file styles every page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav glass">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="NouVix logo">
+      <span>NouVix</span>
+    </a>
+
+    <!-- 3-line button (only visible on phones) -->
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="menu" id="menu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a class="btn-small" href="contact.html">Let's Talk</a></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero section">
+      <div class="hero-text">
+        <span class="chip glass">Hello, I'm</span>
+        <h1>M Nouman <span class="blue">Habib</span></h1>
+        <h2 class="role">Founder &amp; CEO of NouVix</h2>
+        <p>A software house building modern, responsive web and AI products with clean code and creative design.</p>
+        <div class="buttons">
+          <a class="btn" href="projects.html">View My Projects &rarr;</a>
+          <a class="btn btn-light" href="contact.html">Contact Me</a>
+        </div>
+        <br>
+        <div class="socials">
+          <!-- Replace the # with your real links -->
+          <a href="https://github.com/mnoumanhabib20" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
+          <a href="#" aria-label="LinkedIn"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          <a href="#" aria-label="YouTube"><img src="assets/svg/icons/youtube.svg" alt="YouTube"></a>
+          <a href="#" aria-label="X"><img src="assets/svg/icons/x.svg" alt="X"></a>
+        </div>
+      </div>
+
+      <!-- The laptop is an animated SVG picture: it shows code being written and websites being tested -->
+      <div class="hero-art">
+        <img class="orbit" src="assets/svg/hero-orbit.svg" alt="">
+        <img class="float f-dots" src="assets/svg/hero-dots.svg" alt="">
+        <img class="laptop" src="assets/svg/hero-laptop.svg" alt="Animated laptop showing code being written and websites being tested">
+        <img class="float f-browser" src="assets/svg/hero-browser.svg" alt="">
+        <img class="float f-badge" src="assets/svg/hero-badge.svg" alt="">
+        <img class="float f-cube" src="assets/svg/hero-cube.svg" alt="">
+        <img class="float f-gem" src="assets/svg/hero-gem.svg" alt="">
+        <img class="float f-star" src="assets/svg/hero-star.svg" alt="">
+      </div>
+    </section>
+
+    <!-- ========== WHAT WE DO ========== -->
+    <section class="section">
+      <h2 class="section-title">What We Do</h2>
+      <p class="subtitle">Three things NouVix is good at</p>
+      <div class="grid-3">
+        <div class="service glass">
+          <img src="assets/svg/icon-web.svg" alt="">
+          <h3>Web Apps</h3>
+          <p>Fast, responsive websites and web apps built with clean, simple code.</p>
+        </div>
+        <div class="service glass">
+          <img src="assets/svg/icon-ai.svg" alt="">
+          <h3>AI Products</h3>
+          <p>Smart tools powered by machine learning and data science ideas.</p>
+        </div>
+        <div class="service glass">
+          <img src="assets/svg/icon-tools.svg" alt="">
+          <h3>Student Tools</h3>
+          <p>Useful apps for studying, attendance and everyday campus life.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PROJECTS (first three) ========== -->
+    <section class="section">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="subtitle">A showcase of our recent work and creative ideas</p>
+      <div class="grid-3">
+
+      <article class="card glass">
+        <div class="card-img">
+          <img src="assets/images/projects/labellens-ai.svg" alt="LabelLens AI project preview" loading="lazy">
+          <span class="badge">TypeScript</span>
+        </div>
+        <div class="card-body">
+          <h3>LabelLens AI</h3>
+          <p>A web app that scans a product and shows its ingredients, uses, benefits and drawbacks.</p>
+          <div class="card-links">
+            <!-- View Project: opens the GitHub page of the project -->
+            <a class="link" href="https://github.com/mnoumanhabib20/LabelLens-AI" target="_blank" rel="noopener">View Project &rarr;</a>
+          <!-- Arrow button: opens the LIVE page of the project -->
+          <a class="arrow" href="https://mnoumanhabib20.github.io/LabelLens-AI/" target="_blank" rel="noopener" title="Open live page" aria-label="Open the live page of LabelLens AI">&#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card glass">
+        <div class="card-img">
+          <img src="assets/images/projects/learn-yourself.svg" alt="Learn Yourself project preview" loading="lazy">
+          <span class="badge">HTML</span>
+        </div>
+        <div class="card-body">
+          <h3>Learn Yourself</h3>
+          <p>A student dashboard for studying, managing deadlines, taking quizzes and preparing for exams.</p>
+          <div class="card-links">
+            <!-- View Project: opens the GitHub page of the project -->
+            <a class="link" href="https://github.com/mnoumanhabib20/Learn-Yourself" target="_blank" rel="noopener">View Project &rarr;</a>
+          <!-- Arrow button: opens the LIVE page of the project -->
+          <a class="arrow" href="https://learn-yourself-eight.vercel.app/" target="_blank" rel="noopener" title="Open live page" aria-label="Open the live page of Learn Yourself">&#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card glass">
+        <div class="card-img">
+          <img src="assets/images/projects/nou-ai.svg" alt="nou-ai project preview" loading="lazy">
+          <span class="badge">TypeScript</span>
+        </div>
+        <div class="card-body">
+          <h3>nou-ai</h3>
+          <p>An AI mode with the option to connect APIs from other AI models.</p>
+          <div class="card-links">
+            <!-- View Project: opens the GitHub page of the project -->
+            <a class="link" href="https://github.com/mnoumanhabib20/nou-ai" target="_blank" rel="noopener">View Project &rarr;</a>
+          <!-- Arrow button: opens the LIVE page of the project -->
+          <a class="arrow" href="https://mnoumanhabib20.github.io/nou-ai/" target="_blank" rel="noopener" title="Open live page" aria-label="Open the live page of nou-ai">&#8599;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <div class="center"><a class="btn" href="projects.html">View All Projects &rarr;</a></div>
+    </section>
+
+    <!-- ========== CALL TO ACTION ========== -->
+    <section class="section">
+      <div class="cta glass">
+        <h2>Have an idea? Let's build it together.</h2>
+        <p>Tell us what you need and the NouVix team will get back to you.</p>
+        <a class="btn" href="contact.html">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ==========
+       The footer is an SVG picture (assets/svg/footer-*.svg).
+       Only the words Home, Projects, Team, About Us and Contact Us inside it are links.
+       We use two pictures: a wide one for computers and a tall one for phones. -->
+  <footer class="footer">
+    <div class="footer-box footer-desktop">
+      <object data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
+        <p class="footer-fallback">&copy; 2026 NouVix |
+          <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
+          <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
+      </object>
+    </div>
+    <div class="footer-box footer-mobile">
+      <object data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
+        <p class="footer-fallback">&copy; 2026 NouVix |
+          <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
+          <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
+      </object>
+    </div>
+  </footer>
+
+  <!-- The only JavaScript: opens the menu on phones -->
+  <script src="script.js"></script>
+</body>
+</html>

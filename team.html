@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team | NouVix</title>
+  <meta name="description" content="Meet the team behind NouVix.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <!-- One CSS file styles every page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav glass">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="NouVix logo">
+      <span>NouVix</span>
+    </a>
+
+    <!-- 3-line button (only visible on phones) -->
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="team.html" class="active">Team</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a class="btn-small" href="contact.html">Let's Talk</a></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- Left side: heading, text and button.  Right side: big group photo. -->
+    <section class="section split">
+      <div>
+        <h1>Our <span class="blue">Team</span></h1>
+        <p>Meet the amazing people behind NouVix. We are a small team of five students who love to code, design and solve real problems together.</p>
+        <!-- This button scrolls down to the members below -->
+        <a class="btn" href="#members">Meet Our Members &rarr;</a>
+      </div>
+      <div class="photo-frame glass">
+        <!-- Put your group photo in assets/images/team/ with this same name -->
+        <img src="assets/images/team/group-photo.jpg" alt="Group photo of the NouVix team">
+      </div>
+    </section>
+
+    <section class="section" id="members">
+      <h2 class="section-title">Our Members</h2>
+      <p class="subtitle">The 5 people who make NouVix happen</p>
+      <!-- Founder card (big). The 4 other members are in the row below. -->
+      <article class="founder glass">
+        <img src="assets/images/team/member-1.jpg" alt="Photo of M Nouman Habib, Founder and CEO">
+        <div>
+          <span class="role-pill">Founder &amp; CEO</span>
+          <h3>M Nouman Habib</h3>
+          <p>Founder of NouVix. Nouman leads the team, plans every project and writes code for web apps, student tools and AI-powered products.</p>
+          <div class="stats">
+            <div><b>5</b><span>Team members</span></div>
+            <div><b>6</b><span>Projects</span></div>
+            <div><b>1</b><span>Big goal</span></div>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/mnoumanhabib20" target="_blank" rel="noopener" aria-label="GitHub of M Nouman Habib"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
+            <a href="#" aria-label="LinkedIn of M Nouman Habib"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="members">
+
+        <article class="member glass">
+          <img src="assets/images/team/member-2.jpg" alt="Photo of Team Member 2" loading="lazy">
+          <h3>Team Member 2</h3>
+          <span class="role-pill">UI/UX Designer</span>
+          <div class="socials">
+            <!-- Replace each # with the real GitHub and LinkedIn link -->
+            <a href="#" aria-label="GitHub of Team Member 2"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
+            <a href="#" aria-label="LinkedIn of Team Member 2"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          </div>
+        </article>
+
+        <article class="member glass">
+          <img src="assets/images/team/member-3.jpg" alt="Photo of Team Member 3" loading="lazy">
+          <h3>Team Member 3</h3>
+          <span class="role-pill">Frontend Developer</span>
+          <div class="socials">
+            <!-- Replace each # with the real GitHub and LinkedIn link -->
+            <a href="#" aria-label="GitHub of Team Member 3"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
+            <a href="#" aria-label="LinkedIn of Team Member 3"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          </div>
+        </article>
+
+        <article class="member glass">
+          <img src="assets/images/team/member-4.jpg" alt="Photo of Team Member 4" loading="lazy">
+          <h3>Team Member 4</h3>
+          <span class="role-pill">Backend Developer</span>
+          <div class="socials">
+            <!-- Replace each # with the real GitHub and LinkedIn link -->
+            <a href="#" aria-label="GitHub of Team Member 4"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
+            <a href="#" aria-label="LinkedIn of Team Member 4"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          </div>
+        </article>
+
+        <article class="member glass">
+          <img src="assets/images/team/member-5.jpg" alt="Photo of Team Member 5" loading="lazy">
+          <h3>Team Member 5</h3>
+          <span class="role-pill">AI / ML Engineer</span>
+          <div class="socials">
+            <!-- Replace each # with the real GitHub and LinkedIn link -->
+            <a href="#" aria-label="GitHub of Team Member 5"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
+            <a href="#" aria-label="LinkedIn of Team Member 5"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ==========
+       The footer is an SVG picture (assets/svg/footer-*.svg).
+       Only the words Home, Projects, Team, About Us and Contact Us inside it are links.
+       We use two pictures: a wide one for computers and a tall one for phones. -->
+  <footer class="footer">
+    <div class="footer-box footer-desktop">
+      <object data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
+        <p class="footer-fallback">&copy; 2026 NouVix |
+          <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
+          <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
+      </object>
+    </div>
+    <div class="footer-box footer-mobile">
+      <object data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
+        <p class="footer-fallback">&copy; 2026 NouVix |
+          <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
+          <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
+      </object>
+    </div>
+  </footer>
+
+  <!-- The only JavaScript: opens the menu on phones -->
+  <script src="script.js"></script>
+</body>
+</html>
