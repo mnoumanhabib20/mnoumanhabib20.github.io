@@ -1,0 +1,1623 @@
+[
+ {
+  "key": "g.favicon",
+  "type": "image",
+  "label": "Favicon (browser tab icon)",
+  "section": "Site icon",
+  "tab": "global",
+  "page": "global",
+  "attr": "href"
+ },
+ {
+  "key": "g.nav.a1",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.i1",
+  "type": "image",
+  "label": "Image",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.alt1",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t1",
+  "type": "text",
+  "label": "Text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index2",
+  "hl": false
+ },
+ {
+  "key": "g.nav.a2",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t2",
+  "type": "text",
+  "label": "Link text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index8",
+  "hl": false
+ },
+ {
+  "key": "g.nav.a3",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t3",
+  "type": "text",
+  "label": "Link text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index10",
+  "hl": false
+ },
+ {
+  "key": "g.nav.a4",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t4",
+  "type": "text",
+  "label": "Link text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index12",
+  "hl": false
+ },
+ {
+  "key": "g.nav.a5",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t5",
+  "type": "text",
+  "label": "Link text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index14",
+  "hl": false
+ },
+ {
+  "key": "g.nav.a6",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t6",
+  "type": "text",
+  "label": "Link text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index16",
+  "hl": false
+ },
+ {
+  "key": "g.nav.a7",
+  "type": "link",
+  "label": "Link address",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.nav.t7",
+  "type": "text",
+  "label": "Link text",
+  "section": "Navigation bar (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": "index18",
+  "hl": false
+ },
+ {
+  "key": "index.t1",
+  "type": "text",
+  "label": "Text",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index20",
+  "hl": false
+ },
+ {
+  "key": "index.t2",
+  "type": "text",
+  "label": "Heading (h1)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index21",
+  "hl": false
+ },
+ {
+  "key": "index.t3",
+  "type": "text",
+  "label": "Text",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index22",
+  "hl": true
+ },
+ {
+  "key": "index.t4",
+  "type": "text",
+  "label": "Heading (h1)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index21",
+  "hl": false
+ },
+ {
+  "key": "index.t5",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index23",
+  "hl": false
+ },
+ {
+  "key": "index.t6",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index24",
+  "hl": false
+ },
+ {
+  "key": "index.a1",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t7",
+  "type": "text",
+  "label": "Link text",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index26",
+  "hl": false
+ },
+ {
+  "key": "index.a2",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t8",
+  "type": "text",
+  "label": "Link text",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": "index27",
+  "hl": false
+ },
+ {
+  "key": "index.a3",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i1",
+  "type": "image",
+  "label": "Image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.alt1",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.a4",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i2",
+  "type": "image",
+  "label": "Image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.alt2",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.a5",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i3",
+  "type": "image",
+  "label": "Image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.alt3",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.a6",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i4",
+  "type": "image",
+  "label": "Image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.alt4",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i5",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i6",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i7",
+  "type": "image",
+  "label": "Image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.alt5",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i8",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i9",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i10",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i11",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.i12",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · Smart Web & AI Projects",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t9",
+  "type": "text",
+  "label": "Heading (h1)",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": "index35",
+  "hl": false
+ },
+ {
+  "key": "index.t10",
+  "type": "text",
+  "label": "Text",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": "index36",
+  "hl": true
+ },
+ {
+  "key": "index.t11",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": "index37",
+  "hl": false
+ },
+ {
+  "key": "index.t12",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": "index37",
+  "hl": false
+ },
+ {
+  "key": "index.a7",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t13",
+  "type": "text",
+  "label": "Link text",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": "index38",
+  "hl": false
+ },
+ {
+  "key": "index.i13",
+  "type": "image",
+  "label": "Image",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.alt6",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Home page · Our Team",
+  "tab": "team",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t14",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index40",
+  "hl": false
+ },
+ {
+  "key": "index.t15",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index41",
+  "hl": false
+ },
+ {
+  "key": "index.i14",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t16",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index44",
+  "hl": false
+ },
+ {
+  "key": "index.t17",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index45",
+  "hl": false
+ },
+ {
+  "key": "index.i15",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t18",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index47",
+  "hl": false
+ },
+ {
+  "key": "index.t19",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index48",
+  "hl": false
+ },
+ {
+  "key": "index.i16",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t20",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index50",
+  "hl": false
+ },
+ {
+  "key": "index.t21",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · What We Do",
+  "tab": "home",
+  "page": "index",
+  "grp": "index51",
+  "hl": false
+ },
+ {
+  "key": "index.t22",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "Home page · Featured Projects",
+  "tab": "projects",
+  "page": "index",
+  "grp": "index52",
+  "hl": false
+ },
+ {
+  "key": "index.t23",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · Featured Projects",
+  "tab": "projects",
+  "page": "index",
+  "grp": "index53",
+  "hl": false
+ },
+ {
+  "key": "index.a8",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Featured Projects",
+  "tab": "projects",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t24",
+  "type": "text",
+  "label": "Link text",
+  "section": "Home page · Featured Projects",
+  "tab": "projects",
+  "page": "index",
+  "grp": "index80",
+  "hl": false
+ },
+ {
+  "key": "index.t25",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "Home page · Have an idea? Let's build it together.",
+  "tab": "home",
+  "page": "index",
+  "grp": "index82",
+  "hl": false
+ },
+ {
+  "key": "index.t26",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Home page · Have an idea? Let's build it together.",
+  "tab": "home",
+  "page": "index",
+  "grp": "index83",
+  "hl": false
+ },
+ {
+  "key": "index.a9",
+  "type": "link",
+  "label": "Link address",
+  "section": "Home page · Have an idea? Let's build it together.",
+  "tab": "home",
+  "page": "index",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.t27",
+  "type": "text",
+  "label": "Link text",
+  "section": "Home page · Have an idea? Let's build it together.",
+  "tab": "home",
+  "page": "index",
+  "grp": "index84",
+  "hl": false
+ },
+ {
+  "key": "g.footer.d1",
+  "type": "image",
+  "label": "Picture",
+  "section": "Footer (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "g.footer.d2",
+  "type": "image",
+  "label": "Picture",
+  "section": "Footer (shown on every page)",
+  "tab": "global",
+  "page": "global",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "index.title",
+  "type": "meta",
+  "label": "Page title (browser tab)",
+  "section": "Home page · Page title & description",
+  "tab": "home",
+  "page": "index"
+ },
+ {
+  "key": "index.desc",
+  "type": "meta",
+  "label": "Page description (Google)",
+  "section": "Home page · Page title & description",
+  "tab": "home",
+  "page": "index"
+ },
+ {
+  "key": "about.i1",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.i2",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.i3",
+  "type": "image",
+  "label": "Image",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.alt1",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.i4",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.i5",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.t1",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about21",
+  "hl": false
+ },
+ {
+  "key": "about.t2",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about22",
+  "hl": true
+ },
+ {
+  "key": "about.t3",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about23",
+  "hl": false
+ },
+ {
+  "key": "about.t4",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about24",
+  "hl": false
+ },
+ {
+  "key": "about.t5",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about25",
+  "hl": false
+ },
+ {
+  "key": "about.t6",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about27",
+  "hl": false
+ },
+ {
+  "key": "about.t7",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about28",
+  "hl": false
+ },
+ {
+  "key": "about.t8",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about29",
+  "hl": false
+ },
+ {
+  "key": "about.t9",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about30",
+  "hl": false
+ },
+ {
+  "key": "about.t10",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about31",
+  "hl": false
+ },
+ {
+  "key": "about.t11",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about32",
+  "hl": false
+ },
+ {
+  "key": "about.t12",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about33",
+  "hl": false
+ },
+ {
+  "key": "about.t13",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about34",
+  "hl": false
+ },
+ {
+  "key": "about.t14",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about35",
+  "hl": false
+ },
+ {
+  "key": "about.a1",
+  "type": "link",
+  "label": "Link address",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "about.t15",
+  "type": "text",
+  "label": "Link text",
+  "section": "About Us page · About Us",
+  "tab": "about",
+  "page": "about",
+  "grp": "about36",
+  "hl": false
+ },
+ {
+  "key": "about.t16",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about37",
+  "hl": false
+ },
+ {
+  "key": "about.t17",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about38",
+  "hl": false
+ },
+ {
+  "key": "about.t18",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about41",
+  "hl": false
+ },
+ {
+  "key": "about.t19",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about42",
+  "hl": false
+ },
+ {
+  "key": "about.t20",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about43",
+  "hl": false
+ },
+ {
+  "key": "about.t21",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about45",
+  "hl": false
+ },
+ {
+  "key": "about.t22",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about46",
+  "hl": false
+ },
+ {
+  "key": "about.t23",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about47",
+  "hl": false
+ },
+ {
+  "key": "about.t24",
+  "type": "text",
+  "label": "Text",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about49",
+  "hl": false
+ },
+ {
+  "key": "about.t25",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about50",
+  "hl": false
+ },
+ {
+  "key": "about.t26",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "About Us page · How We Work",
+  "tab": "about",
+  "page": "about",
+  "grp": "about51",
+  "hl": false
+ },
+ {
+  "key": "about.title",
+  "type": "meta",
+  "label": "Page title (browser tab)",
+  "section": "About Us page · Page title & description",
+  "tab": "about",
+  "page": "about"
+ },
+ {
+  "key": "about.desc",
+  "type": "meta",
+  "label": "Page description (Google)",
+  "section": "About Us page · Page title & description",
+  "tab": "about",
+  "page": "about"
+ },
+ {
+  "key": "projects.t1",
+  "type": "text",
+  "label": "Heading (h1)",
+  "section": "Projects page · My Projects",
+  "tab": "projects",
+  "page": "projects",
+  "grp": "projects19",
+  "hl": false
+ },
+ {
+  "key": "projects.t2",
+  "type": "text",
+  "label": "Text",
+  "section": "Projects page · My Projects",
+  "tab": "projects",
+  "page": "projects",
+  "grp": "projects20",
+  "hl": true
+ },
+ {
+  "key": "projects.t3",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Projects page · My Projects",
+  "tab": "projects",
+  "page": "projects",
+  "grp": "projects21",
+  "hl": false
+ },
+ {
+  "key": "projects.a1",
+  "type": "link",
+  "label": "Link address",
+  "section": "Projects page · section",
+  "tab": "projects",
+  "page": "projects",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "projects.t4",
+  "type": "text",
+  "label": "Link text",
+  "section": "Projects page · section",
+  "tab": "projects",
+  "page": "projects",
+  "grp": "projects70",
+  "hl": false
+ },
+ {
+  "key": "projects.title",
+  "type": "meta",
+  "label": "Page title (browser tab)",
+  "section": "Projects page · Page title & description",
+  "tab": "projects",
+  "page": "projects"
+ },
+ {
+  "key": "team.t1",
+  "type": "text",
+  "label": "Heading (h2)",
+  "section": "Team page · Our Members",
+  "tab": "team",
+  "page": "team",
+  "grp": "team19",
+  "hl": false
+ },
+ {
+  "key": "team.t2",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Team page · Our Members",
+  "tab": "team",
+  "page": "team",
+  "grp": "team20",
+  "hl": false
+ },
+ {
+  "key": "team.t3",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Team page · Our Members",
+  "tab": "team",
+  "page": "team",
+  "grp": "team20",
+  "hl": false
+ },
+ {
+  "key": "team.i1",
+  "type": "image",
+  "label": "Image",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.alt1",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.t4",
+  "type": "text",
+  "label": "Text",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team22",
+  "hl": false
+ },
+ {
+  "key": "team.t5",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team23",
+  "hl": false
+ },
+ {
+  "key": "team.t6",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team24",
+  "hl": false
+ },
+ {
+  "key": "team.t7",
+  "type": "text",
+  "label": "Text",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team27",
+  "hl": false
+ },
+ {
+  "key": "team.t8",
+  "type": "text",
+  "label": "Text",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team29",
+  "hl": false
+ },
+ {
+  "key": "team.t9",
+  "type": "text",
+  "label": "Text",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team30",
+  "hl": true
+ },
+ {
+  "key": "team.t10",
+  "type": "text",
+  "label": "Text",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": "team31",
+  "hl": false
+ },
+ {
+  "key": "team.a1",
+  "type": "link",
+  "label": "Link address",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.i2",
+  "type": "image",
+  "label": "Image",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.alt2",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.a2",
+  "type": "link",
+  "label": "Link address",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.i3",
+  "type": "image",
+  "label": "Image",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.alt3",
+  "type": "text",
+  "label": "Image description (alt text)",
+  "section": "Team page · Founder card",
+  "tab": "team",
+  "page": "team",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "team.title",
+  "type": "meta",
+  "label": "Page title (browser tab)",
+  "section": "Team page · Page title & description",
+  "tab": "team",
+  "page": "team"
+ },
+ {
+  "key": "team.desc",
+  "type": "meta",
+  "label": "Page description (Google)",
+  "section": "Team page · Page title & description",
+  "tab": "team",
+  "page": "team"
+ },
+ {
+  "key": "contact.t1",
+  "type": "text",
+  "label": "Heading (h1)",
+  "section": "Contact page · Contact Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact19",
+  "hl": false
+ },
+ {
+  "key": "contact.t2",
+  "type": "text",
+  "label": "Text",
+  "section": "Contact page · Contact Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact20",
+  "hl": true
+ },
+ {
+  "key": "contact.t3",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Contact page · Contact Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact21",
+  "hl": false
+ },
+ {
+  "key": "contact.i1",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t4",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact27",
+  "hl": false
+ },
+ {
+  "key": "contact.a1",
+  "type": "link",
+  "label": "Link address",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t5",
+  "type": "text",
+  "label": "Link text",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact28",
+  "hl": false
+ },
+ {
+  "key": "contact.i2",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t6",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact32",
+  "hl": false
+ },
+ {
+  "key": "contact.a2",
+  "type": "link",
+  "label": "Link address",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t7",
+  "type": "text",
+  "label": "Link text",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact33",
+  "hl": false
+ },
+ {
+  "key": "contact.i3",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t8",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact37",
+  "hl": false
+ },
+ {
+  "key": "contact.t9",
+  "type": "long",
+  "label": "Paragraph",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact38",
+  "hl": false
+ },
+ {
+  "key": "contact.i4",
+  "type": "image",
+  "label": "Decoration image",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t10",
+  "type": "text",
+  "label": "Heading (h3)",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact42",
+  "hl": false
+ },
+ {
+  "key": "contact.a3",
+  "type": "link",
+  "label": "Link address",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t11",
+  "type": "text",
+  "label": "Link text",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact43",
+  "hl": false
+ },
+ {
+  "key": "contact.t12",
+  "type": "text",
+  "label": "Text",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact44",
+  "hl": false
+ },
+ {
+  "key": "contact.ph1",
+  "type": "text",
+  "label": "Placeholder text",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.ph2",
+  "type": "text",
+  "label": "Placeholder text",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": 0,
+  "hl": false
+ },
+ {
+  "key": "contact.t13",
+  "type": "text",
+  "label": "Button",
+  "section": "Contact page · Email Us",
+  "tab": "contact",
+  "page": "contact",
+  "grp": "contact46",
+  "hl": false
+ },
+ {
+  "key": "contact.title",
+  "type": "meta",
+  "label": "Page title (browser tab)",
+  "section": "Contact page · Page title & description",
+  "tab": "contact",
+  "page": "contact"
+ },
+ {
+  "key": "contact.desc",
+  "type": "meta",
+  "label": "Page description (Google)",
+  "section": "Contact page · Page title & description",
+  "tab": "contact",
+  "page": "contact"
+ }
+]

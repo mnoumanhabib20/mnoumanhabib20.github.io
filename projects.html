@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | NouVix</title>
   <meta name="description" content="Projects by NouVix: LabelLens AI, Learn Yourself, nou-ai, ns-converter, portfolio-Website and Student AMS.">
-  <link rel="icon" href="assets/images/favicon.png">
+  <link data-nv-href="g.favicon" rel="icon" href="assets/images/favicon.png">
   <!-- One CSS file styles every page -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,9 +13,9 @@
 
   <!-- ========== NAVIGATION BAR ========== -->
   <header class="nav glass">
-    <a class="logo" href="index.html">
-      <img src="assets/images/logo.png" alt="NouVix logo">
-      <span>NouVix</span>
+    <a data-nv-href="g.nav.a1" class="logo" href="index.html">
+      <img data-nv-alt="g.nav.alt1" data-nv-src="g.nav.i1" src="assets/images/logo.png" alt="NouVix logo">
+      <span><!--NV:g.nav.t1-->NouVix<!--/NV:g.nav.t1--></span>
     </a>
 
     <!-- 3-line button (only visible on phones) -->
@@ -24,20 +24,20 @@
     </button>
 
     <ul class="menu" id="menu">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html" class="active">Projects</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-      <li><a class="btn-small" href="contact.html">Let's Talk</a></li>
+      <li><a data-nv-href="g.nav.a2" href="index.html"><!--NV:g.nav.t2-->Home<!--/NV:g.nav.t2--></a></li>
+      <li><a data-nv-href="g.nav.a3" href="projects.html" class="active"><!--NV:g.nav.t3-->Projects<!--/NV:g.nav.t3--></a></li>
+      <li><a data-nv-href="g.nav.a4" href="team.html"><!--NV:g.nav.t4-->Team<!--/NV:g.nav.t4--></a></li>
+      <li><a data-nv-href="g.nav.a5" href="about.html"><!--NV:g.nav.t5-->About Us<!--/NV:g.nav.t5--></a></li>
+      <li><a data-nv-href="g.nav.a6" href="contact.html"><!--NV:g.nav.t6-->Contact Us<!--/NV:g.nav.t6--></a></li>
+      <li><a data-nv-href="g.nav.a7" class="btn-small" href="contact.html"><!--NV:g.nav.t7-->Let's Talk<!--/NV:g.nav.t7--></a></li>
     </ul>
   </header>
 
   <main>
 
     <section class="page-head">
-      <h1>My <span class="blue">Projects</span></h1>
-      <p class="subtitle">A showcase of our recent work and creative ideas</p>
+      <h1><!--NV:projects.t1-->My<!--/NV:projects.t1--> <span class="blue"><!--NV:projects.t2-->Projects<!--/NV:projects.t2--></span></h1>
+      <p class="subtitle"><!--NV:projects.t3-->A showcase of our recent work and creative ideas<!--/NV:projects.t3--></p>
     </section>
 
     <!-- Each project is one "card".
@@ -45,6 +45,7 @@
          Arrow button  = opens the live page (only for projects that have one). -->
     <section class="section">
       <div class="grid-3">
+      <!-- NOUVIX:PROJECTS:START (admin.html rewrites this block) -->
 
       <article class="card glass">
         <div class="card-img">
@@ -143,8 +144,9 @@
           </div>
         </div>
       </article>
+      <!-- NOUVIX:PROJECTS:END -->
       </div>
-      <div class="center"><a class="btn btn-light" href="https://github.com/mnoumanhabib20?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub &rarr;</a></div>
+      <div class="center"><a data-nv-href="projects.a1" class="btn btn-light" href="https://github.com/mnoumanhabib20?tab=repositories" target="_blank" rel="noopener"><!--NV:projects.t4-->See all repositories on GitHub &rarr;<!--/NV:projects.t4--></a></div>
     </section>
   </main>
 
@@ -154,14 +156,14 @@
        We use two pictures: a wide one for computers and a tall one for phones. -->
   <footer class="footer">
     <div class="footer-box footer-desktop">
-      <object data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
+      <object data-nv-data="g.footer.d1" data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
         <p class="footer-fallback">&copy; 2026 NouVix |
           <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
           <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
       </object>
     </div>
     <div class="footer-box footer-mobile">
-      <object data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
+      <object data-nv-data="g.footer.d2" data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
         <p class="footer-fallback">&copy; 2026 NouVix |
           <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
           <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>

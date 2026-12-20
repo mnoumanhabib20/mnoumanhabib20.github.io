@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | NouVix</title>
+<link rel="icon" href="assets/images/favicon.png">
+<!-- Hidden admin page: not linked anywhere, open it by typing /admin.html.
+     It edits the website files directly in your GitHub repo (no database).
+     Your GitHub token is never stored in this file, only in your own browser. -->
+<style>
+:root{--blue:#2f3fe6;--violet:#7b61ff;--dark:#141a3c;--text:#4a5275;--line:#e1e5f7;--bg:#f2f4ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2,h3{color:var(--dark);margin:0}
+button,input,select,textarea{font:inherit}
+.hide{display:none!important}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 22px rgba(47,63,230,.07)}
+.btn{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.btn.red{background:#e5484d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;color:var(--dark);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;color:var(--dark)}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+small,.muted{color:#7a82a6;font-size:12.5px}
+/* login */
+#login{max-width:430px;margin:8vh auto;padding:0 16px}
+#login .card{padding:26px}
+#login p{font-size:14px;line-height:1.55}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+ol{padding-left:18px;font-size:13px;line-height:1.6}
+/* app */
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--dark);font-size:19px;margin:0 6px 22px}
+.brand img{width:32px;height:32px;border-radius:8px}
+aside button.tab{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:10px;color:var(--text);font-weight:600;cursor:pointer;margin-bottom:4px}
+aside button.tab.on{background:#eceeff;color:var(--blue)}
+aside .bottom{position:absolute;bottom:18px;left:14px;right:14px;display:grid;gap:8px}
+main{padding:26px;max-width:1100px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 22px}
+.stats .card b{display:block;font-size:28px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.item{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.item .im{aspect-ratio:16/10;background:#eef0fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.item .im img{width:100%;height:100%;object-fit:cover}
+.item.sq .im{aspect-ratio:1/1}
+.item .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:16px}
+.item p{margin:0;font-size:13px}
+.item .bd .btn{margin-top:auto;padding:8px 12px;font-size:13px}
+.tag{display:inline-block;background:#eceeff;color:var(--blue);border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;width:fit-content}
+.tag.g{background:#e3f8ec;color:#138a4a}.tag.o{background:#fff1dc;color:#b86a00}
+.prev{width:110px;height:76px;border-radius:10px;object-fit:cover;margin-top:8px;border:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note{background:#eef2ff;border:1px solid #d9defa;border-radius:12px;padding:10px 14px;font-size:13px;margin:12px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast.err{background:#c62f35}
+#busy{position:fixed;inset:0;background:rgba(242,244,255,.75);z-index:20;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--dark)}
+@media(max-width:800px){
+ #app{grid-template-columns:1fr}
+ aside{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+ .brand{margin:0 8px 0 0}aside button.tab{width:auto;margin:0}aside .bottom{position:static;display:flex;margin-left:auto}
+ main{padding:16px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}
+}
+dialog{border:0;border-radius:16px;padding:22px;width:min(520px,92vw);box-shadow:0 20px 60px rgba(20,26,60,.35)}
+dialog::backdrop{background:rgba(20,26,60,.45)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.acts .btn{padding:7px 11px;font-size:13px;margin:0}
+.gh{font-size:15px;margin:22px 0 0;color:var(--blue);font-family:ui-monospace,monospace}
+.item .bd .btn{margin-top:0}
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.agrid .item .im{aspect-ratio:1/1;background:#eef0fb}.agrid .item .im img{object-fit:contain;padding:6px}
+.agrid .item .bd{padding:10px 12px}.agrid .item .bd .btn{margin-top:6px;padding:7px 10px;font-size:13px}
+.agrid.pk{grid-template-columns:repeat(4,1fr);max-height:52vh;overflow:auto;margin:12px 0;padding:2px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;text-align:center;color:var(--text)}
+.tile.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,63,230,.18)}
+.tile .im{display:block;aspect-ratio:1/1;background:#eef0fb;border-radius:8px;overflow:hidden}.tile .im img{width:100%;height:100%;object-fit:contain}
+.tile small{display:block;margin-top:4px;word-break:break-all;font-size:11px}
+dialog#pk{width:min(760px,94vw)}
+.imgf{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.imgf .prev{width:104px;height:76px;object-fit:contain;background:#eef0fb;border-radius:10px;border:1px solid var(--line);margin:0}
+.imgf .ib{display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex:1;min-width:200px}
+.imgf .ib input{padding:7px}.imgf .ib .btn{padding:8px 12px;font-size:13px}
+.parts{display:flex;gap:8px;flex-wrap:wrap}.parts>*{flex:1 1 150px;min-width:0}
+.hl{border-color:#b9c0ff!important;background:#f1f3ff!important}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px 14px;margin-top:12px}
+.sec summary{font-weight:700;color:var(--dark);padding:12px 0;cursor:pointer}
+.gh2{font-size:17px;margin:26px 0 4px}
+@media(max-width:900px){.agrid,.agrid.pk{grid-template-columns:repeat(2,1fr)}}
+.ordbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff6e5;border-color:#f3d79b;position:sticky;top:8px;z-index:5}
+.ordbar .btn{padding:7px 14px;font-size:13px}
+#busy span{background:#fff;padding:16px 26px;border-radius:14px;box-shadow:0 12px 40px rgba(20,26,60,.25);display:flex;gap:12px;align-items:center}
+#busy span::before{content:"";width:18px;height:18px;border:3px solid #dfe3ff;border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <div class="card">
+    <div class="brand"><img src="assets/images/logo.png" alt="">NouVix Admin</div>
+    <div id="boxLogin">
+      <p>Sign in to manage the website. All changes are saved directly to GitHub.</p>
+      <label for="lu">Username</label><input id="lu" autocomplete="username">
+      <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+      <p style="margin-top:16px"><button class="btn" id="go" style="width:100%">Sign in</button></p>
+    </div>
+    <div id="boxSetup" class="hide">
+      <p>Choose the username and password you will use on every device. The GitHub token is stored <b>encrypted</b> with them (not readable without your password). Use a strong password.</p>
+      <label for="su">Username</label><input id="su" value="mnoumanhabib20" autocomplete="username">
+      <label for="sp">Password <small>(min 8 characters)</small></label><input id="sp" type="password" autocomplete="new-password">
+      <label for="sp2">Repeat password</label><input id="sp2" type="password" autocomplete="new-password">
+      <label for="st">GitHub token <small>(needed only now, once)</small></label><input id="st" type="password" placeholder="github_pat_..." autocomplete="off">
+      <details><summary>How to create the token</summary>
+        <ol>
+          <li>GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; <b>Fine-grained tokens</b> &rarr; Generate new token.</li>
+          <li>Repository access: <b>Only select repositories</b> &rarr; <b>mnoumanhabib20.github.io</b>.</li>
+          <li>Permissions &rarr; Repository &rarr; <b>Contents: Read and write</b>. Set the longest expiry (e.g. 1 year).</li>
+          <li>Generate, copy and paste it above.</li>
+        </ol>
+      </details>
+      <p style="margin-top:16px"><button class="btn" id="goS" style="width:100%">Save login</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="app" class="hide">
+  <aside>
+    <div class="brand"><img src="assets/images/logo.png" alt="">NouVix</div>
+    <button class="tab on" data-tab="projects">Projects <span id="cP"></span></button>
+    <button class="tab" data-tab="team">Team <span id="cT"></span></button>
+    <button class="tab" data-tab="home">Home page</button>
+    <button class="tab" data-tab="about">About Us page</button>
+    <button class="tab" data-tab="contact">Contact page</button>
+    <button class="tab" data-tab="global">Header &amp; Footer</button>
+    <button class="tab" data-tab="assets">Assets <span id="cA"></span></button>
+    <div class="bottom">
+      <a class="btn ghost" href="index.html" target="_blank" style="text-align:center;text-decoration:none;padding:9px">View site</a>
+      <button class="btn ghost" id="refresh">Refresh</button>
+      <button class="btn ghost" id="chg">Change login</button>
+      <button class="btn ghost" id="out">Log out</button>
+    </div>
+  </aside>
+  <main>
+    <!-- PROJECTS -->
+    <section id="t-projects">
+      <h1>Projects</h1>
+      <div class="note">The first 3 projects are also shown in <b>Featured Projects</b> on the home page. Changing an image never deletes the old one; remove old files from <b>Assets</b>.</div>
+      <div class="card">
+        <h2 style="font-size:18px">Add new project</h2>
+        <form id="fP">
+          <div class="row">
+            <div><label>Project name *</label><input name="title" required></div>
+            <div><label>Technology badge * <small>(e.g. HTML, React, C++)</small></label><input name="badge" required></div>
+          </div>
+          <label>Short description *</label><textarea name="desc" required></textarea>
+          <div class="row">
+            <div><label>GitHub link *</label><input name="github" type="url" placeholder="https://github.com/..." required></div>
+            <div><label>Live link <small>(optional)</small></label><input name="live" type="url" placeholder="https://..."></div>
+          </div>
+          <label>Project image *</label><div class="imgf" id="wP"></div>
+          <p><button class="btn" type="submit">Add project</button></p>
+        </form>
+      </div>
+      <div id="ordBar" class="note ordbar hide"><span>The order has changed but is <b>not saved yet</b>.</span> <button class="btn" id="ordSave">Save order</button> <button class="btn ghost" id="ordX">Discard</button></div>
+      <div class="grid" id="lP"></div>
+      <h2 class="gh2">Text &amp; images of the Projects page</h2>
+      <div class="cms" id="c-projects"></div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="t-team" class="hide">
+      <h1>Team</h1>
+      <div class="note">Member and project counts on the Team page are calculated automatically (founder + members). Use <b>Edit</b> on the founder card to change it.</div>
+      <div class="card">
+        <h2 style="font-size:18px">Add team member</h2>
+        <form id="fT">
+          <div class="row">
+            <div><label>Full name *</label><input name="name" required></div>
+            <div><label>Role *</label><input name="role" placeholder="e.g. Backend Developer" required></div>
+          </div>
+          <div class="row">
+            <div><label>GitHub link <small>(optional)</small></label><input name="github" type="url"></div>
+            <div><label>LinkedIn link <small>(optional)</small></label><input name="linkedin" type="url"></div>
+          </div>
+          <label>Photo *</label><div class="imgf" id="wT"></div>
+          <p><button class="btn" type="submit">Add member</button></p>
+        </form>
+      </div>
+      <div class="grid" id="lT"></div>
+      <h2 class="gh2">Team group photo, “Our Team” section &amp; Team page text</h2>
+      <div class="cms" id="c-team"></div>
+    </section>
+
+    <section id="t-home" class="hide"><h1>Home page</h1><div class="note">Every heading, text, button, link and picture of the home page.</div><div class="cms" id="c-home"></div></section>
+    <section id="t-about" class="hide"><h1>About Us page</h1><div class="cms" id="c-about"></div></section>
+    <section id="t-contact" class="hide"><h1>Contact page</h1><div class="cms" id="c-contact"></div></section>
+    <section id="t-global" class="hide"><h1>Header &amp; Footer</h1><div class="note">Navigation bar, logo, favicon and footer pictures. These appear on every page.</div><div class="cms" id="c-global"></div></section>
+
+    <!-- ASSETS -->
+    <section id="t-assets" class="hide">
+      <h1>Assets</h1>
+      <div class="note">All pictures of the website. Upload new ones here, or directly in any image field. Files that are in use cannot be deleted. To change a picture on the website, select a different file in the matching section.</div>
+      <div class="card">
+        <h2 style="font-size:18px">Upload image</h2>
+        <div class="row">
+          <div><label>Save in folder</label><select id="upDir"><option value="site">site (general)</option><option value="projects">projects</option><option value="team">team</option></select></div>
+          <div><label>Image</label><input id="upFile" type="file" accept="image/*"></div>
+        </div>
+        <p><button class="btn" id="upGo">Upload</button></p>
+      </div>
+      <div id="lA"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="ed"><form id="fE"><h2 id="edT" style="font-size:18px"></h2><div id="edBody"></div>
+  <p style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" type="button" id="edX">Cancel</button><button class="btn" type="submit">Save changes</button></p></form></dialog>
+
+<dialog id="cl"><form id="fC"><h2 style="font-size:18px">Change login</h2>
+  <p class="muted">Confirm your current login first.</p>
+  <label>Current username</label><input id="cu" autocomplete="off">
+  <label>Current password</label><input id="cp" type="password" autocomplete="off">
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 0">
+  <label>New username</label><input id="nu" autocomplete="off">
+  <label>New password <small>(min 8 characters)</small></label><input id="np" type="password" autocomplete="new-password">
+  <label>Repeat new password</label><input id="np2" type="password" autocomplete="new-password">
+  <label>New GitHub token <small>(optional, leave empty to keep the saved one)</small></label><input id="nt" type="password" autocomplete="off">
+  <p style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" type="button" id="clX">Cancel</button><button class="btn" type="submit">Change login</button></p></form></dialog>
+
+<dialog id="pk"><h2 style="font-size:18px">Select from assets</h2>
+  <input id="pkQ" placeholder="Search file name" style="margin-top:10px">
+  <div class="agrid pk" id="pkG"></div>
+  <p style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" type="button" id="pkX">Cancel</button><button class="btn" type="button" id="pkOk" disabled>Choose</button></p></dialog>
+
+<div id="busy" class="hide"><span id="busyT">Saving to GitHub…</span></div>
+<div id="toast" class="hide"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   NouVix Admin. Edits the website files directly in the GitHub repo.
+   One save = ONE commit (data/site-data.json, the changed pages and
+   any new image). Login: username + password decrypt a GitHub token
+   stored encrypted in data/admin.json.
+------------------------------------------------------------------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const host = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'mnoumanhabib20';
+// Session rules: a page refresh keeps you signed in; opening the page again, leaving it or closing the tab signs you out.
+const navType = ((performance.getEntriesByType('navigation') || [])[0] || {}).type;
+if (navType !== 'reload') sessionStorage.removeItem('nvToken');
+const cfg = { owner: host, repo: host + '.github.io', branch: 'main', token: sessionStorage.nvToken || '' };
+const PAGES = ['index', 'about', 'projects', 'team', 'contact'], TABS = ['projects', 'team', 'home', 'about', 'contact', 'global'];
+let S = null, SCH = null;
+
+/* ---------- helpers ---------- */
+const E = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'image';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isUrl = u => !u || /^https?:\/\//i.test(u);
+const norm = s => String(s).replace(/\s+/g, ' ').trim();
+const dec = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+const base = p => (p || '').split('/').pop();
+const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+function toast(m, err) {
+  const t = $('#toast'); t.textContent = m; t.className = err ? 'err' : '';
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hide'), err ? 7000 : 4000);
+}
+const busy = (on, m) => { $('#busy').classList.toggle('hide', !on); if (m) $('#busyT').textContent = m; };
+
+async function api(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + path, {
+    ...opt, headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', ...(opt.headers || {}) }
+  });
+  if (!r.ok) {
+    let m = ''; try { m = (await r.json()).message } catch (e) {}
+    throw new Error(r.status === 401 ? 'Saved token is invalid or expired. Use “Change login” to set a new token.' : r.status === 404 ? 'Repo/file not found, or the token has no access to it.' : r.status + ' ' + m);
+  }
+  return opt.raw ? r : r.json();
+}
+const getRaw = (p, ref) => api('/contents/' + p + '?ref=' + ref, { raw: true, headers: { Accept: 'application/vnd.github.raw+json' } });
+const txt = async (p, ref) => (await getRaw(p, ref)).text();
+
+/* ---------- load the latest state from GitHub (this keeps every device in sync) ---------- */
+async function load() {
+  const sha = (await api('/git/ref/heads/' + cfg.branch)).object.sha;
+  const [dataRaw, schema, css, js, ...pgs] = await Promise.all(['data/site-data.json', 'data/site-schema.json', 'style.css', 'script.js', ...PAGES.map(n => n + '.html')].map(f => txt(f, sha).catch(() => '')));
+  const tree = await api('/git/trees/' + sha + '?recursive=1');
+  SCH = JSON.parse(schema);
+  S = {
+    sha, dataRaw, data: JSON.parse(dataRaw), css, js, pg: Object.fromEntries(PAGES.map((n, i) => [n, pgs[i]])),
+    files: tree.tree.filter(x => x.type === 'blob' && /^assets\/.+\.(png|jpe?g|webp|gif|svg|ico)$/i.test(x.path))
+  };
+  S.vals = Object.fromEntries(SCH.map(f => [f.key, readField(f)]));
+}
+
+/* ---------- page fields (text, links, pictures hidden in the HTML via small markers) ---------- */
+const isTxt = f => /\.t\d+$/.test(f.key);
+const KATTR = { i: 'src', alt: 'alt', a: 'href', d: 'data', ph: 'placeholder' };
+const attrOf = f => f.attr || KATTR[(f.key.match(/\.(i|alt|a|d|ph)\d+$/) || [])[1]];
+function readField(f) {
+  for (const n of PAGES) {
+    const h = S.pg[n]; let v;
+    if (f.type === 'meta') {
+      if (f.page !== n) continue;
+      v = f.key.endsWith('.title') ? (h.match(/<title>([\s\S]*?)<\/title>/) || [])[1] : (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+    } else if (isTxt(f)) {
+      const a = '<!--NV:' + f.key + '-->', i = h.indexOf(a); if (i < 0) continue;
+      v = h.slice(i + a.length, h.indexOf('<!--/NV:' + f.key + '-->', i));
+    } else {
+      const at = attrOf(f), i = h.indexOf('data-nv-' + at + '="' + f.key + '"'); if (i < 0) continue;
+      v = (h.slice(h.lastIndexOf('<', i), h.indexOf('>', i)).match(new RegExp('\\s' + at + '="([^"]*)"')) || [])[1];
+    }
+    if (v !== undefined) return norm(dec(v));
+  }
+  return '';
+}
+function setField(h, f, v, n) {
+  if (f.type === 'meta') {
+    if (f.page !== n) return h;
+    return f.key.endsWith('.title') ? h.replace(/(<title>)[\s\S]*?(<\/title>)/, (_, a, b) => a + E(v) + b)
+      : h.replace(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + E(v) + b);
+  }
+  if (isTxt(f)) {
+    const a = '<!--NV:' + f.key + '-->', i = h.indexOf(a); if (i < 0) return h;
+    const j = h.indexOf('<!--/NV:' + f.key + '-->', i);
+    return h.slice(0, i + a.length) + E(v) + h.slice(j);
+  }
+  const at = attrOf(f), i = h.indexOf('data-nv-' + at + '="' + f.key + '"'); if (i < 0) return h;
+  const s = h.lastIndexOf('<', i), e = h.indexOf('>', i);
+  return h.slice(0, s) + h.slice(s, e).replace(new RegExp('(\\s' + at + '=")[^"]*(")'), (_, x, y) => x + E(v) + y) + h.slice(e);
+}
+
+/* ---------- HTML templates (same markup as the original website) ---------- */
+const card = p => `
+      <article class="card glass">
+        <div class="card-img">
+          <img src="${E(p.image)}" alt="${E(p.title)} project preview" loading="lazy">
+          <span class="badge">${E(p.badge)}</span>
+        </div>
+        <div class="card-body">
+          <h3>${E(p.title)}</h3>
+          <p>${E(p.desc)}</p>
+          <div class="card-links">
+            <!-- View Project: opens the GitHub page of the project -->
+            <a class="link" href="${E(p.github)}" target="_blank" rel="noopener">View Project &rarr;</a>${p.live ? `
+          <!-- Arrow button: opens the LIVE page of the project -->
+          <a class="arrow" href="${E(p.live)}" target="_blank" rel="noopener" title="Open live page" aria-label="Open the live page of ${E(p.title)}">&#8599;</a>` : ''}
+          </div>
+        </div>
+      </article>
+`;
+const member = m => {
+  const who = E(m.label || m.name);
+  const a = (u, name, icon) => `<a href="${u ? E(u) : '#'}"${u ? ' target="_blank" rel="noopener"' : ''} aria-label="${name} of ${who}"><img src="assets/svg/icons/${icon}.svg" alt="${name}"></a>`;
+  return `
+        <article class="member glass">
+          <img src="${E(m.image)}" alt="Photo of ${who}" loading="lazy">
+          <h3>${E(m.name)}</h3>
+          <span class="role-pill">${E(m.role)}</span>
+          <div class="socials">
+            ${a(m.github, 'GitHub', 'github')}
+            ${a(m.linkedin, 'LinkedIn', 'linkedin')}
+          </div>
+        </article>
+`;
+};
+function block(h, name, body) {
+  const re = new RegExp('(<!-- NOUVIX:' + name + ':START[^>]*-->)[\\s\\S]*?(<!-- NOUVIX:' + name + ':END -->)');
+  if (!re.test(h)) throw new Error('Marker ' + name + ' not found in the HTML. Upload the full website zip first.');
+  return h.replace(re, (_, a, b) => a + body + '      ' + b);
+}
+function inline(h, name, v) {
+  const re = new RegExp('(<!--NV:' + name + '-->)[\\s\\S]*?(<!--/NV:' + name + '-->)');
+  if (!re.test(h)) throw new Error('Marker ' + name + ' not found in the HTML.');
+  return h.replace(re, (_, a, b) => a + v + b);
+}
+// builds every page from: the current pages + text edits + the projects/team data (counts are always real)
+function build(pg, d, edits) {
+  const P = { ...pg };
+  for (const [k, v] of Object.entries(edits)) { const f = SCH.find(x => x.key === k); if (f) for (const n of PAGES) P[n] = setField(P[n], f, v, n); }
+  const n = d.team.length + 1, t = d.projects.map(p => p.title);
+  const list = t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0] || '';
+  P.projects = block(P.projects, 'PROJECTS', d.projects.map(card).join('\n'))
+    .replace(/content="Projects by NouVix: [^"]*"/, () => 'content="Projects by NouVix: ' + E(list) + '."');
+  P.index = inline(block(P.index, 'FEATURED', d.projects.slice(0, 3).map(card).join('\n')), 'TEAMWORD', WORDS[n] || n);
+  let T = block(P.team, 'MEMBERS', d.team.map(member).join('\n'));
+  P.team = inline(inline(inline(T, 'TEAMCOUNT', n), 'TEAMCOUNT2', n), 'PROJCOUNT', d.projects.length);
+  return P;
+}
+
+/* ---------- one atomic commit ---------- */
+async function commit(msg, files) {
+  const sha = (await api('/git/ref/heads/' + cfg.branch)).object.sha;
+  const c = await api('/git/commits/' + sha), tree = [];
+  for (const f of files) {
+    if (f.del) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
+    const b = await api('/git/blobs', { method: 'POST', body: JSON.stringify(f.b64 ? { content: f.b64, encoding: 'base64' } : { content: f.text, encoding: 'utf-8' }) });
+    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+  }
+  const t = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: c.tree.sha, tree }) });
+  const nc = await api('/git/commits', { method: 'POST', body: JSON.stringify({ message: msg, tree: t.sha, parents: [sha] }) });
+  await api('/git/refs/heads/' + cfg.branch, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+}
+// mut(data, ctx) changes the freshly loaded data, puts text edits in ctx.edits and returns extra files
+async function run(msg, mut) {
+  busy(true, 'Saving to GitHub…');
+  try {
+    await load();
+    const ctx = { edits: {} }, extra = mut(S.data, ctx) || [];
+    const P = build(S.pg, S.data, ctx.edits), files = [...extra];
+    const json = JSON.stringify(S.data, null, 2);
+    if (json !== S.dataRaw) files.push({ path: 'data/site-data.json', text: json });
+    PAGES.forEach(n => { if (P[n] !== S.pg[n]) files.push({ path: n + '.html', text: P[n] }); });
+    if (!files.length) { toast('No changes to save.'); return false; }
+    await commit(msg, files);
+    await load(); render();
+    toast('Saved to GitHub. The live website updates in about 1 minute.');
+    return true;
+  } catch (e) { toast(e.message, 1); return false; }
+  finally { busy(false); }
+}
+
+/* ---------- images ---------- */
+const toB64 = f => new Promise(r => { const x = new FileReader(); x.onload = () => r(x.result.split(',')[1]); x.readAsDataURL(f); });
+async function convert(f, ext, max) {
+  if (ext === 'svg') return toB64(f);
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Cannot read this image.')); i.src = URL.createObjectURL(f); });
+  const w = img.naturalWidth || 1000, h = img.naturalHeight || 1000, s = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL(ext === 'png' ? 'image/png' : 'image/jpeg', .88).split(',')[1];
+}
+async function imageFile(file, dir, name, max, taken = []) {
+  const ext = file.type === 'image/svg+xml' ? 'svg' : file.type === 'image/png' ? 'png' : 'jpg';
+  const b64 = await convert(file, ext, max);
+  let b = 'assets/images/' + dir + '/' + slug(name), p = b + '.' + ext, k = 2;
+  while (S.files.some(x => x.path === p) || taken.includes(p)) p = b + '-' + k++ + '.' + ext;
+  return { path: p, b64 };
+}
+const cache = new Map();
+async function thumb(img) {
+  const p = img.dataset.p; if (!p) return;
+  const f = S.files.find(x => x.path === p), key = f ? f.sha : p;
+  try {
+    if (!cache.has(key)) {
+      let b = await (await getRaw(p, S.sha)).blob();
+      if (p.endsWith('.svg')) b = new Blob([b], { type: 'image/svg+xml' });
+      cache.set(key, URL.createObjectURL(b));
+    }
+    img.src = cache.get(key);
+  } catch (e) { img.alt = 'preview unavailable'; }
+}
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); thumb(x.target); } }));
+const observe = root => (root || document).querySelectorAll('img[data-p]').forEach(i => { if (!i.src) io.observe(i); });
+
+/* image field: choose a file OR select an existing asset */
+function mountImg(w, path) {
+  w._file = null; w.dataset.path = path || '';
+  w.innerHTML = `<img class="prev" ${path ? `data-p="${E(path)}"` : ''} alt=""><div class="ib"><input type="file" accept="image/*">
+    <button type="button" class="btn ghost" data-pick>Select from assets</button><small class="fn">${E(base(path))}</small></div>`;
+  observe(w);
+}
+const getImg = w => w._file ? { file: w._file } : w.dataset.path ? { path: w.dataset.path } : null;
+document.addEventListener('change', e => {
+  const i = e.target, w = i.closest && i.closest('.imgf'); if (!w || i.type !== 'file' || !i.files[0]) return;
+  w._file = i.files[0]; const p = w.querySelector('.prev'); p.removeAttribute('data-p'); p.src = URL.createObjectURL(w._file);
+  w.querySelector('.fn').textContent = w._file.name + ' (new)';
+});
+let pkCb = null, pkSel = null;
+function openPicker(cb) {
+  pkCb = cb; pkSel = null; $('#pkOk').disabled = true; $('#pkQ').value = '';
+  $('#pkG').innerHTML = S.files.map(f => `<button type="button" class="tile" data-path="${E(f.path)}" title="${E(f.path)}"><span class="im"><img data-p="${E(f.path)}" alt=""></span><small>${E(base(f.path))}</small></button>`).join('');
+  $('#pk').showModal(); observe($('#pkG'));
+}
+$('#pkG').addEventListener('click', e => {
+  const t = e.target.closest('.tile'); if (!t) return;
+  $$('#pkG .tile').forEach(x => x.classList.toggle('sel', x === t)); pkSel = t.dataset.path; $('#pkOk').disabled = false;
+});
+$('#pkQ').addEventListener('input', e => $$('#pkG .tile').forEach(t => t.classList.toggle('hide', !t.dataset.path.toLowerCase().includes(e.target.value.toLowerCase()))));
+$('#pkOk').addEventListener('click', () => { $('#pk').close(); pkCb && pkCb(pkSel); });
+$('#pkX').addEventListener('click', () => $('#pk').close());
+
+/* ---------- which asset is used where ---------- */
+function usedBy(p) {
+  const d = S.data, u = [];
+  d.projects.forEach(x => x.image === p && u.push('Project: ' + x.title));
+  d.team.forEach(x => x.image === p && u.push('Team: ' + x.name));
+  if (!u.length) {
+    const pg = PAGES.filter(n => S.pg[n].includes(p)).map(n => n + '.html');
+    if (S.css.includes(p) || S.js.includes(p)) pg.push('style/script');
+    if (pg.length) u.push('Page: ' + pg.join(', '));
+  }
+  return u;
+}
+
+/* ---------- editable page fields (the “CMS” part) ---------- */
+function rows(fs) {
+  let h = '', i = 0;
+  while (i < fs.length) {
+    const f = fs[i];
+    if (f.type === 'image') { h += `<label>${E(f.label)}</label><div class="imgf" data-k="${E(f.key)}"></div>`; i++; continue; }
+    const g = [f]; while (f.grp && fs[i + g.length] && fs[i + g.length].grp === f.grp && fs[i + g.length].type !== 'image') g.push(fs[i + g.length]);
+    i += g.length;
+    h += `<label>${E(f.label)}${g.length > 1 ? ' <small>(' + g.length + ' parts, edit the part you need)</small>' : ''}</label><div class="parts">` +
+      g.map(x => x.type === 'long' ? `<textarea data-k="${E(x.key)}" class="${x.hl ? 'hl' : ''}">${E(S.vals[x.key])}</textarea>`
+        : `<input data-k="${E(x.key)}" class="${x.hl ? 'hl' : ''}" value="${E(S.vals[x.key])}">`).join('') + '</div>';
+  }
+  return h;
+}
+const mountAll = root => $$('#' + root + ' .imgf[data-k]').forEach(w => mountImg(w, S.vals[w.dataset.k]));
+function cms(tab) {
+  const fs = SCH.filter(f => f.tab === tab && !f.section.endsWith('Founder card')), secs = [...new Set(fs.map(f => f.section))];
+  $('#c-' + tab).innerHTML = secs.map(s => `<details class="sec"><summary>${E(s)}</summary>${rows(fs.filter(f => f.section === s))}</details>`).join('') +
+    `<p><button class="btn" data-savecms="${tab}">Save changes</button> <small>Only the fields you change are saved.</small></p>`;
+  mountAll('c-' + tab);
+}
+// reads the changed fields inside a container
+async function collect(root) {
+  const edits = {}, extra = [], taken = [];
+  for (const el of root.querySelectorAll('[data-k]:not(.imgf)')) {
+    const v = norm(el.value), k = el.dataset.k;
+    if (v !== S.vals[k]) edits[k] = v;
+  }
+  for (const w of root.querySelectorAll('.imgf[data-k]')) {
+    const g = getImg(w), k = w.dataset.k; if (!g) continue;
+    if (g.file) {
+      const im = await imageFile(g.file, 'site', g.file.name.replace(/\.[^.]+$/, ''), 1800, taken);
+      taken.push(im.path); edits[k] = im.path; extra.push({ path: im.path, b64: im.b64 });
+    } else if (g.path !== S.vals[k]) edits[k] = g.path;
+  }
+  for (const [k, v] of Object.entries(edits)) if (/^\s*javascript:/i.test(v)) throw new Error('This link type is not allowed.');
+  return { edits, extra };
+}
+async function saveCms(root, label) {
+  busy(true, 'Processing…');
+  let r; try { r = await collect(root); } catch (e) { busy(false); toast(e.message, 1); return false; }
+  busy(false);
+  if (!Object.keys(r.edits).length) { toast('No changes to save.'); return false; }
+  return run('Admin: edit ' + label, (d, c) => { Object.assign(c.edits, r.edits); return r.extra; });
+}
+
+/* ---------- render ---------- */
+let pend = null;   // project order changed by the arrows, not saved yet
+const pkey = p => p.title + '|' + p.image;
+function projList() {
+  const d = S.data.projects;
+  if (pend && (pend.length !== d.length || !pend.every(k => d.some(p => pkey(p) === k)))) pend = null;
+  return pend ? pend.map(k => d.find(p => pkey(p) === k)) : d;
+}
+function renderProjects() {
+  const d = S.data, pl = projList(), oi = p => d.projects.indexOf(p);
+  $('#lP').innerHTML = pl.map((p, i) => `
+    <div class="card item"><div class="im"><img data-p="${E(p.image)}" alt=""></div>
+      <div class="bd"><div><span class="tag">${E(p.badge)}</span> ${i < 3 ? '<span class="tag g">Featured on home</span>' : ''}</div>
+        <h3>${E(p.title)}</h3><p>${E(p.desc)}</p>
+        <div class="acts"><button class="btn ghost" data-mv="${i}:-1" ${i === 0 ? 'disabled' : ''} title="Move earlier">&larr;</button>
+          <button class="btn ghost" data-mv="${i}:1" ${i === pl.length - 1 ? 'disabled' : ''} title="Move later">&rarr;</button>
+          <button class="btn ghost" data-edit="p:${oi(p)}">Edit</button><button class="btn red" data-delp="${oi(p)}">Remove</button></div></div></div>`).join('') || '<p class="muted">No projects yet.</p>';
+  $('#ordBar').classList.toggle('hide', !pend);
+  observe($('#lP'));
+}
+function render() {
+  const d = S.data;
+  $('#cP').textContent = d.projects.length; $('#cT').textContent = d.team.length + 1; $('#cA').textContent = S.files.length;
+  renderProjects();
+  const fimg = SCH.find(f => f.section.endsWith('Founder card') && f.type === 'image'), ft = SCH.filter(f => f.section.endsWith('Founder card') && f.type !== 'image');
+  $('#lT').innerHTML = `
+    <div class="card item sq"><div class="im"><img data-p="${E(S.vals[fimg ? fimg.key : ''] || 'assets/images/team/nouman.png')}" alt=""></div>
+      <div class="bd"><span class="tag o">Founder</span><h3>${E(S.vals[(ft.find(f => /Heading/.test(f.label)) || {}).key])}</h3>
+        <p>${E(S.vals[(ft[0] || {}).key])}</p><div class="acts"><button class="btn ghost" data-edit="f:0">Edit</button></div></div></div>` +
+    d.team.map((m, i) => `
+    <div class="card item sq"><div class="im"><img data-p="${E(m.image)}" alt=""></div>
+      <div class="bd"><h3>${E(m.name)}</h3><p>${E(m.role)}</p>
+        <div class="acts"><button class="btn ghost" data-edit="t:${i}">Edit</button><button class="btn red" data-delm="${i}">Remove</button></div></div></div>`).join('');
+  TABS.forEach(cms);
+  const groups = {};
+  S.files.forEach(f => { const g = f.path.replace(/\/[^/]+$/, ''); (groups[g] = groups[g] || []).push(f); });
+  $('#lA').innerHTML = Object.keys(groups).sort().map(g => `<h2 class="gh">${E(g)}</h2><div class="agrid">` + groups[g].map(f => {
+    const u = usedBy(f.path);
+    return `<div class="card item at"><div class="im"><img data-p="${E(f.path)}" alt=""></div>
+      <div class="bd"><h3 style="font-size:13px;word-break:break-all">${E(base(f.path))}</h3>
+        ${u.length ? `<span class="tag g">In use</span><small>${E(u.join(', '))}</small>` : '<span class="tag o">Not used</span>'}
+        ${u.length ? '' : `<button class="btn red" data-dela="${E(f.path)}">Delete</button>`}</div></div>`;
+  }).join('') + '</div>').join('') || '<p class="muted">No images.</p>';
+  mountImg($('#wP'), ''); mountImg($('#wT'), '');
+  observe();
+}
+
+/* ---------- add / edit projects and team members (only changed fields are written) ---------- */
+async function save(kind, f, orig) {
+  const isP = kind === 'p', v = n => f[n].value.trim(), w = f.querySelector('.imgf'), g = getImg(w);
+  if (![v('github'), isP ? v('live') : v('linkedin')].every(isUrl)) { toast('Links must start with http:// or https://', 1); return false; }
+  if (!orig && !g) { toast('Please choose an image.', 1); return false; }
+  let img = null;
+  if (g && g.file) {
+    busy(true, 'Processing image…');
+    try { await load(); img = await imageFile(g.file, isP ? 'projects' : 'team', v(isP ? 'title' : 'name'), isP ? 1400 : 900); }
+    catch (x) { busy(false); toast(x.message, 1); return false; }
+    busy(false);
+  } else if (g && (!orig || g.path !== orig.image)) img = { path: g.path };
+  const item = isP ? { title: v('title'), desc: v('desc'), badge: v('badge'), github: v('github'), live: v('live') }
+    : { name: v('name'), role: v('role'), github: v('github'), linkedin: v('linkedin') };
+  const nm = isP ? item.title : item.name;
+  return run('Admin: ' + (orig ? 'edit ' : 'add ') + (isP ? 'project ' : 'team member ') + nm, d => {
+    const arr = isP ? d.projects : d.team, extra = [];
+    if (orig) {
+      const t = arr.find(x => x.image === orig.image && (isP ? x.title : x.name) === orig.name);
+      if (!t) throw new Error('This item was changed on another device. Refresh and try again.');
+      Object.keys(item).forEach(k => { if ((t[k] || '') !== item[k]) t[k] = item[k]; });   // only what changed
+      if (!isP && item.name !== orig.name) t.label = '';
+      if (img) t.image = img.path;
+    } else {
+      const t = { ...item, image: img.path }; if (!isP) t.label = ''; arr.push(t);
+    }
+    if (img && img.b64) extra.push({ path: img.path, b64: img.b64 });   // the old image always stays in Assets
+    return extra;
+  });
+}
+$('#fP').addEventListener('submit', async e => { e.preventDefault(); if (await save('p', e.target)) e.target.reset(); });
+$('#fT').addEventListener('submit', async e => { e.preventDefault(); if (await save('t', e.target)) e.target.reset(); });
+
+function openEdit(kind, i) {
+  const ed = $('#ed');
+  if (kind === 'f') {
+    const fs = SCH.filter(f => f.section.endsWith('Founder card'));
+    $('#edT').textContent = 'Edit founder card'; $('#edBody').innerHTML = rows(fs); mountAll('edBody');
+    Object.assign(ed.dataset, { kind: 'f' }); return ed.showModal();
+  }
+  const isP = kind === 'p', it = isP ? S.data.projects[i] : S.data.team[i];
+  const F = (l, n, v, t, req) => `<label>${l}</label><input name="${n}" type="${t || 'text'}" value="${E(v || '')}" ${req ? 'required' : ''}>`;
+  $('#edBody').innerHTML = (isP
+    ? F('Project name *', 'title', it.title, 0, 1) + F('Technology badge *', 'badge', it.badge, 0, 1) +
+      `<label>Short description *</label><textarea name="desc" required>${E(it.desc)}</textarea>` +
+      F('GitHub link *', 'github', it.github, 'url', 1) + F('Live link (optional)', 'live', it.live, 'url')
+    : F('Full name *', 'name', it.name, 0, 1) + F('Role *', 'role', it.role, 0, 1) + F('GitHub link', 'github', it.github, 'url') + F('LinkedIn link', 'linkedin', it.linkedin, 'url')) +
+    '<label>Image</label><div class="imgf" id="wE"></div>';
+  mountImg($('#wE'), it.image);
+  Object.assign(ed.dataset, { kind, name: isP ? it.title : it.name, image: it.image });
+  $('#edT').textContent = isP ? 'Edit project' : 'Edit team member';
+  ed.showModal();
+}
+$('#ordX').addEventListener('click', () => { pend = null; renderProjects(); });
+$('#ordSave').addEventListener('click', async () => {
+  const keys = pend; if (!keys) return;
+  const ok = await run('Admin: reorder projects', d => {
+    const m = new Map(d.projects.map(p => [pkey(p), p])), out = keys.filter(k => m.has(k)).map(k => m.get(k));
+    d.projects.forEach(p => { if (!out.includes(p)) out.push(p); }); d.projects = out;
+  });
+  if (ok) { pend = null; renderProjects(); }
+});
+$('#fE').addEventListener('submit', async e => {
+  e.preventDefault(); const ds = $('#ed').dataset;
+  const ok = ds.kind === 'f' ? await saveCms($('#edBody'), 'founder card') : await save(ds.kind, e.target, { name: ds.name, image: ds.image });
+  if (ok) $('#ed').close();
+});
+$('#edX').addEventListener('click', () => $('#ed').close());
+
+/* ---------- clicks ---------- */
+$('#upGo').addEventListener('click', async () => {
+  const file = $('#upFile').files[0]; if (!file) return toast('Choose an image first.', 1);
+  busy(true, 'Processing image…');
+  let img; try { await load(); img = await imageFile(file, $('#upDir').value, file.name.replace(/\.[^.]+$/, ''), 1800); } catch (x) { busy(false); return toast(x.message, 1); }
+  busy(false);
+  if (await run('Admin: upload ' + img.path, () => [{ path: img.path, b64: img.b64 }])) $('#upFile').value = '';
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ds = b.dataset;
+  if (ds.tab) {
+    $$('aside .tab').forEach(x => x.classList.toggle('on', x === b));
+    [...TABS, 'assets'].forEach(t => $('#t-' + t).classList.toggle('hide', t !== ds.tab));
+  }
+  if (ds.pick !== undefined) {
+    const w = b.closest('.imgf');
+    openPicker(p => { w._file = null; w.querySelector('input[type=file]').value = ''; mountImg(w, p); });
+  }
+  if (ds.savecms) saveCms($('#c-' + ds.savecms), ds.savecms + ' page');
+  if (ds.edit) { const [k, i] = ds.edit.split(':'); openEdit(k, +i); }
+  if (ds.mv) {   // only moves the card on screen; nothing is saved until “Save order”
+    const [i, dir] = ds.mv.split(':').map(Number), k = projList().map(pkey);
+    if (k[i + dir] === undefined) return;
+    [k[i], k[i + dir]] = [k[i + dir], k[i]]; pend = k; renderProjects();
+  }
+  if (ds.delp !== undefined) {
+    const p = S.data.projects[+ds.delp]; if (!confirm('Remove project “' + p.title + '” from the website? Its image stays in Assets.')) return;
+    run('Admin: remove project ' + p.title, d => { d.projects = d.projects.filter(x => !(x.title === p.title && x.image === p.image)); });
+  }
+  if (ds.delm !== undefined) {
+    const m = S.data.team[+ds.delm]; if (!confirm('Remove ' + m.name + ' from the team? The photo stays in Assets.')) return;
+    run('Admin: remove team member ' + m.name, d => { d.team = d.team.filter(x => !(x.name === m.name && x.image === m.image)); });
+  }
+  if (ds.dela) {
+    const p = ds.dela; if (!confirm('Delete ' + p + ' permanently?')) return;
+    run('Admin: delete ' + p, () => { if (usedBy(p).length) throw new Error('This file is in use on the website.'); return [{ path: p, del: 1 }]; });
+  }
+});
+
+/* ---------- login (username + password decrypt the saved token) ---------- */
+const enc = new TextEncoder(), b64e = u => btoa(String.fromCharCode(...new Uint8Array(u))), b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(user, pass, salt) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(user.trim().toLowerCase() + '\n' + pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(user, pass, token) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(user, pass, salt), enc.encode(token));
+  return JSON.stringify({ v: 1, salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) });
+}
+async function unseal(user, pass, j) {
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(j.iv) }, await deriveKey(user, pass, b64d(j.salt)), b64d(j.ct)));
+}
+async function vault() {
+  try { const r = await fetch('data/admin.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) {}
+  try {
+    const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/data/admin.json?ref=' + cfg.branch, { headers: { Accept: 'application/vnd.github.raw+json' } });
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  return null;
+}
+const showSetup = on => { $('#boxLogin').classList.toggle('hide', on); $('#boxSetup').classList.toggle('hide', !on); };
+function enterApp() { $('#login').classList.add('hide'); $('#app').classList.remove('hide'); render(); }
+
+async function doLogin() {
+  const u = $('#lu').value.trim(), p = $('#lp').value;
+  if (!u || !p) return toast('Enter username and password.', 1);
+  busy(true, 'Signing in…');
+  try {
+    const v = await vault();
+    if (!v) { showSetup(true); return toast('No login has been created yet. Do the first-time setup.', 1); }
+    try { cfg.token = await unseal(u, p, v); } catch (e) { await sleep(1500); return toast('Wrong username or password.', 1); }
+    sessionStorage.nvToken = cfg.token; $('#lp').value = '';
+    await load(); enterApp();
+  } catch (e) { toast(e.message, 1); }
+  finally { busy(false); }
+}
+async function doSetup() {
+  const u = $('#su').value.trim(), p = $('#sp').value, t = $('#st').value.trim() || cfg.token;
+  if (!u || p.length < 8) return toast('Choose a username and a password of at least 8 characters.', 1);
+  if (p !== $('#sp2').value) return toast('The two passwords do not match.', 1);
+  if (!t) return toast('Paste the GitHub token.', 1);
+  busy(true, 'Saving login…');
+  try {
+    cfg.token = t; await load();
+    await commit('Admin: set login', [{ path: 'data/admin.json', text: await seal(u, p, t) }]);
+    sessionStorage.nvToken = t; $('#sp').value = ''; $('#sp2').value = ''; $('#st').value = '';
+    await load(); enterApp();
+    toast('Login saved. From now on use your username and password on any device.');
+  } catch (e) { cfg.token = ''; toast(e.message, 1); }
+  finally { busy(false); }
+}
+$('#go').addEventListener('click', doLogin);
+$('#lp').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+$('#goS').addEventListener('click', doSetup);
+$('#chg').addEventListener('click', () => { $('#fC').reset(); $('#cl').showModal(); });
+$('#clX').addEventListener('click', () => $('#cl').close());
+$('#fC').addEventListener('submit', async e => {
+  e.preventDefault(); const g = n => $('#' + n).value;
+  if (!g('cu').trim() || !g('cp')) return toast('Enter your current username and password.', 1);
+  if (!g('nu').trim() || g('np').length < 8) return toast('Choose a new username and a password of at least 8 characters.', 1);
+  if (g('np') !== g('np2')) return toast('The two new passwords do not match.', 1);
+  busy(true, 'Checking…'); const old = cfg.token;
+  try {
+    const v = await vault(); if (!v) throw new Error('No login found.');
+    try { await unseal(g('cu'), g('cp'), v); } catch (x) { await sleep(1500); throw new Error('Current username or password is wrong.'); }
+    const nt = g('nt').trim(); if (nt) { cfg.token = nt; await load(); }
+    await commit('Admin: change login', [{ path: 'data/admin.json', text: await seal(g('nu'), g('np'), cfg.token) }]);
+    sessionStorage.nvToken = cfg.token; $('#cl').close(); toast('Login changed. Use the new username and password next time.');
+  } catch (x) { cfg.token = old; toast(x.message, 1); }
+  finally { busy(false); }
+});
+$('#refresh').addEventListener('click', async () => { busy(true, 'Refreshing…'); try { await load(); render(); toast('Up to date with GitHub.'); } catch (e) { toast(e.message, 1); } finally { busy(false); } });
+$('#out').addEventListener('click', () => { cfg.token = ''; sessionStorage.removeItem('nvToken'); location.reload(); });
+// leaving the page (even to a cached/back page) signs out; a refresh does not
+addEventListener('pagehide', e => { if (e.persisted) { sessionStorage.removeItem('nvToken'); cfg.token = ''; } });
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+(async () => {
+  if (cfg.token) { try { await load(); return enterApp(); } catch (e) { cfg.token = ''; sessionStorage.removeItem('nvToken'); } }
+  if (!(await vault())) showSetup(true);
+})();
+</script>
+</body>
+</html>

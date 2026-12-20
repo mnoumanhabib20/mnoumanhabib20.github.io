@@ -52,3 +52,12 @@ Tip for team photos: use .jpg files. If your picture is .png, either change the 
 4. **SVG pictures** (laptop, footer, icons) are code, not photos. The laptop uses SVG animation (`<animate>`) to type code and show different websites. The footer SVG has `<a>` links around its text, so only those words are clickable.
 5. **Contact form** is for show. It does not send e-mail. Pressing Send reloads the page with `#sent` in the link, and CSS (`:target`) shows the green message. To send real messages later, use a service such as Formspree.
 6. **Project buttons:** `View Project` opens the GitHub repo and the arrow opens the live site, both in a new tab (`target="_blank"`).
+
+## Admin panel (hidden)
+
+Open `https://mnoumanhabib20.github.io/admin.html` by typing the link (it is not linked anywhere on the site).
+First time only: "First-time setup": choose a username + password and paste a GitHub fine-grained token (Contents: Read and write, only this repo). The token is saved encrypted in `data/admin.json`; after that every device signs in with username + password.
+
+Sections: Projects, Team (members, founder card, group photo, "Our Team" text), Home, About Us, Contact, Header & Footer (nav, logo, favicon, footer pictures) and Assets. Every text, heading, link and picture can be changed; only the fields you change are saved. Each save is one commit to GitHub, so all devices stay in sync. GitHub Pages republishes in about a minute.
+
+Do not delete the `NOUVIX:`, `NV:` comments or the `data-nv-*` attributes in the HTML files: the admin uses them to find the parts it updates. `data/site-schema.json` lists the editable fields.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Team | NouVix</title>
   <meta name="description" content="Meet the team behind NouVix.">
-  <link rel="icon" href="assets/images/favicon.png">
+  <link data-nv-href="g.favicon" rel="icon" href="assets/images/favicon.png">
   <!-- One CSS file styles every page -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,9 +13,9 @@
 
   <!-- ========== NAVIGATION BAR ========== -->
   <header class="nav glass">
-    <a class="logo" href="index.html">
-      <img src="assets/images/logo.png" alt="NouVix logo">
-      <span>NouVix</span>
+    <a data-nv-href="g.nav.a1" class="logo" href="index.html">
+      <img data-nv-alt="g.nav.alt1" data-nv-src="g.nav.i1" src="assets/images/logo.png" alt="NouVix logo">
+      <span><!--NV:g.nav.t1-->NouVix<!--/NV:g.nav.t1--></span>
     </a>
 
     <!-- 3-line button (only visible on phones) -->
@@ -24,40 +24,41 @@
     </button>
 
     <ul class="menu" id="menu">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="team.html" class="active">Team</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-      <li><a class="btn-small" href="contact.html">Let's Talk</a></li>
+      <li><a data-nv-href="g.nav.a2" href="index.html"><!--NV:g.nav.t2-->Home<!--/NV:g.nav.t2--></a></li>
+      <li><a data-nv-href="g.nav.a3" href="projects.html"><!--NV:g.nav.t3-->Projects<!--/NV:g.nav.t3--></a></li>
+      <li><a data-nv-href="g.nav.a4" href="team.html" class="active"><!--NV:g.nav.t4-->Team<!--/NV:g.nav.t4--></a></li>
+      <li><a data-nv-href="g.nav.a5" href="about.html"><!--NV:g.nav.t5-->About Us<!--/NV:g.nav.t5--></a></li>
+      <li><a data-nv-href="g.nav.a6" href="contact.html"><!--NV:g.nav.t6-->Contact Us<!--/NV:g.nav.t6--></a></li>
+      <li><a data-nv-href="g.nav.a7" class="btn-small" href="contact.html"><!--NV:g.nav.t7-->Let's Talk<!--/NV:g.nav.t7--></a></li>
     </ul>
   </header>
 
   <main>
 
     <section class="section" id="members">
-      <h2 class="section-title">Our Members</h2>
-      <p class="subtitle">The 5 people who make NouVix happen</p>
+      <h2 class="section-title"><!--NV:team.t1-->Our Members<!--/NV:team.t1--></h2>
+      <p class="subtitle"><!--NV:team.t2-->The<!--/NV:team.t2--> <!--NV:TEAMCOUNT-->5<!--/NV:TEAMCOUNT--> <!--NV:team.t3-->people who make NouVix happen<!--/NV:team.t3--></p>
       <!-- Founder card (big). The 4 other members are in the row below. -->
       <article class="founder glass">
-        <img src="assets/images/team/nouman.png" alt="Photo of M Nouman Habib, Founder and CEO">
+        <img data-nv-alt="team.alt1" data-nv-src="team.i1" src="assets/images/team/nouman.png" alt="Photo of M Nouman Habib, Founder and CEO">
         <div>
-          <span class="role-pill">Full Stack Developer</span>
-          <h3>M Nouman Habib</h3>
-          <p>Founder of NouVix. Nouman leads the team, plans every project and writes code for web apps, student tools and AI-powered products.</p>
+          <span class="role-pill"><!--NV:team.t4-->Full Stack Developer<!--/NV:team.t4--></span>
+          <h3><!--NV:team.t5-->M Nouman Habib<!--/NV:team.t5--></h3>
+          <p><!--NV:team.t6-->Founder of NouVix. Nouman leads the team, plans every project and writes code for web apps, student tools and AI-powered products.<!--/NV:team.t6--></p>
           <div class="stats">
-            <div><b>5</b><span>Team members</span></div>
-            <div><b>6</b><span>Projects</span></div>
-            <div><b>1</b><span>Big goal</span></div>
+            <div><b><!--NV:TEAMCOUNT2-->5<!--/NV:TEAMCOUNT2--></b><span><!--NV:team.t7-->Team members<!--/NV:team.t7--></span></div>
+            <div><b><!--NV:PROJCOUNT-->6<!--/NV:PROJCOUNT--></b><span><!--NV:team.t8-->Projects<!--/NV:team.t8--></span></div>
+            <div><b><!--NV:team.t9-->1<!--/NV:team.t9--></b><span><!--NV:team.t10-->Big goal<!--/NV:team.t10--></span></div>
           </div>
           <div class="socials">
-            <a href="https://github.com/mnoumanhabib20" target="_blank" rel="noopener" aria-label="GitHub of M Nouman Habib"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
-            <a href="#" aria-label="LinkedIn of M Nouman Habib"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+            <a data-nv-href="team.a1" href="https://github.com/mnoumanhabib20" target="_blank" rel="noopener" aria-label="GitHub of M Nouman Habib"><img data-nv-alt="team.alt2" data-nv-src="team.i2" src="assets/svg/icons/github.svg" alt="GitHub"></a>
+            <a data-nv-href="team.a2" href="#" aria-label="LinkedIn of M Nouman Habib"><img data-nv-alt="team.alt3" data-nv-src="team.i3" src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
           </div>
         </div>
       </article>
 
       <div class="members">
+      <!-- NOUVIX:MEMBERS:START (admin.html rewrites this block) -->
 
         <article class="member glass">
           <img src="assets/images/team/mahtab.png" alt="Photo of Team Member 2" loading="lazy">
@@ -102,6 +103,7 @@
             <a href="#" aria-label="LinkedIn of Team Member 5"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
           </div>
         </article>
+      <!-- NOUVIX:MEMBERS:END -->
       </div>
     </section>
   </main>
@@ -112,14 +114,14 @@
        We use two pictures: a wide one for computers and a tall one for phones. -->
   <footer class="footer">
     <div class="footer-box footer-desktop">
-      <object data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
+      <object data-nv-data="g.footer.d1" data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
         <p class="footer-fallback">&copy; 2026 NouVix |
           <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
           <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
       </object>
     </div>
     <div class="footer-box footer-mobile">
-      <object data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
+      <object data-nv-data="g.footer.d2" data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
         <p class="footer-fallback">&copy; 2026 NouVix |
           <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
           <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>

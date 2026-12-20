@@ -1,0 +1,86 @@
+{
+  "projects": [
+    {
+      "title": "LabelLens AI",
+      "desc": "A web app that scans a product and shows its ingredients, uses, benefits and drawbacks.",
+      "badge": "TypeScript",
+      "image": "assets/images/projects/labellens-ai.svg",
+      "github": "https://github.com/mnoumanhabib20/LabelLens-AI",
+      "live": "https://mnoumanhabib20.github.io/LabelLens-AI/"
+    },
+    {
+      "title": "Learn Yourself",
+      "desc": "A student dashboard for studying, managing deadlines, taking quizzes and preparing for exams.",
+      "badge": "HTML",
+      "image": "assets/images/projects/learn-yourself.svg",
+      "github": "https://github.com/mnoumanhabib20/Learn-Yourself",
+      "live": "https://learn-yourself-eight.vercel.app/"
+    },
+    {
+      "title": "nou-ai",
+      "desc": "An AI mode with the option to connect APIs from other AI models.",
+      "badge": "TypeScript",
+      "image": "assets/images/projects/nou-ai.svg",
+      "github": "https://github.com/mnoumanhabib20/nou-ai",
+      "live": "https://mnoumanhabib20.github.io/nou-ai/"
+    },
+    {
+      "title": "ns-converter",
+      "desc": "A converter tool written in C++.",
+      "badge": "C++",
+      "image": "assets/images/projects/ns-converter.svg",
+      "github": "https://github.com/mnoumanhabib20/ns-converter",
+      "live": ""
+    },
+    {
+      "title": "portfolio-Website",
+      "desc": "A simple portfolio website built with HTML and CSS.",
+      "badge": "HTML",
+      "image": "assets/images/projects/portfolio-website.svg",
+      "github": "https://github.com/mnoumanhabib20/portfolio-Website",
+      "live": ""
+    },
+    {
+      "title": "Student AMS",
+      "desc": "A simple student attendance system that works for any department.",
+      "badge": "JavaScript",
+      "image": "assets/images/projects/student-ams.svg",
+      "github": "https://github.com/mnoumanhabib20/student-ams",
+      "live": "https://mnoumanhabib20.github.io/student-ams/"
+    }
+  ],
+  "team": [
+    {
+      "name": "Mahtab Amir",
+      "role": "UI/UX Designer",
+      "image": "assets/images/team/mahtab.png",
+      "label": "Team Member 2",
+      "github": "",
+      "linkedin": ""
+    },
+    {
+      "name": "Abubakar Muavia",
+      "role": "Frontend Developer",
+      "image": "assets/images/team/abubakar.png",
+      "label": "Team Member 3",
+      "github": "",
+      "linkedin": ""
+    },
+    {
+      "name": "Wali Muhammad",
+      "role": "Backend Developer",
+      "image": "assets/images/team/wali.png",
+      "label": "Team Member 4",
+      "github": "",
+      "linkedin": ""
+    },
+    {
+      "name": "Saad bin Tariq",
+      "role": "AI / ML Engineer",
+      "image": "assets/images/team/Saad.png",
+      "label": "Team Member 5",
+      "github": "",
+      "linkedin": ""
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | NouVix</title>
   <meta name="description" content="NouVix is a student software house project that builds modern web and AI products.">
-  <link rel="icon" href="assets/images/favicon.png">
+  <link data-nv-href="g.favicon" rel="icon" href="assets/images/favicon.png">
   <!-- One CSS file styles every page -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,9 +13,9 @@
 
   <!-- ========== NAVIGATION BAR ========== -->
   <header class="nav glass">
-    <a class="logo" href="index.html">
-      <img src="assets/images/logo.png" alt="NouVix logo">
-      <span>NouVix</span>
+    <a data-nv-href="g.nav.a1" class="logo" href="index.html">
+      <img data-nv-alt="g.nav.alt1" data-nv-src="g.nav.i1" src="assets/images/logo.png" alt="NouVix logo">
+      <span><!--NV:g.nav.t1-->NouVix<!--/NV:g.nav.t1--></span>
     </a>
 
     <!-- 3-line button (only visible on phones) -->
@@ -24,12 +24,12 @@
     </button>
 
     <ul class="menu" id="menu">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-      <li><a class="btn-small" href="contact.html">Let's Talk</a></li>
+      <li><a data-nv-href="g.nav.a2" href="index.html" class="active"><!--NV:g.nav.t2-->Home<!--/NV:g.nav.t2--></a></li>
+      <li><a data-nv-href="g.nav.a3" href="projects.html"><!--NV:g.nav.t3-->Projects<!--/NV:g.nav.t3--></a></li>
+      <li><a data-nv-href="g.nav.a4" href="team.html"><!--NV:g.nav.t4-->Team<!--/NV:g.nav.t4--></a></li>
+      <li><a data-nv-href="g.nav.a5" href="about.html"><!--NV:g.nav.t5-->About Us<!--/NV:g.nav.t5--></a></li>
+      <li><a data-nv-href="g.nav.a6" href="contact.html"><!--NV:g.nav.t6-->Contact Us<!--/NV:g.nav.t6--></a></li>
+      <li><a data-nv-href="g.nav.a7" class="btn-small" href="contact.html"><!--NV:g.nav.t7-->Let's Talk<!--/NV:g.nav.t7--></a></li>
     </ul>
   </header>
 
@@ -38,79 +38,80 @@
     <!-- ========== HERO ========== -->
     <section class="hero section">
       <div class="hero-text">
-        <span class="chip glass">Welcome to NouVix</span>
-        <h1>Smart <span class="blue">Web &amp; AI</span> Projects</h1>
-        <h2 class="role">A student software house project</h2>
-        <p>We design and build modern, responsive websites and AI tools with clean code, creative design and teamwork.</p>
+        <span class="chip glass"><!--NV:index.t1-->Welcome to NouVix<!--/NV:index.t1--></span>
+        <h1><!--NV:index.t2-->Smart<!--/NV:index.t2--> <span class="blue"><!--NV:index.t3-->Web &amp; AI<!--/NV:index.t3--></span> <!--NV:index.t4-->Projects<!--/NV:index.t4--></h1>
+        <h2 class="role"><!--NV:index.t5-->A student software house project<!--/NV:index.t5--></h2>
+        <p><!--NV:index.t6-->We design and build modern, responsive websites and AI tools with clean code, creative design and teamwork.<!--/NV:index.t6--></p>
         <div class="buttons">
-          <a class="btn" href="projects.html">View Our Projects &rarr;</a>
-          <a class="btn btn-light" href="team.html">Meet the Team</a>
+          <a data-nv-href="index.a1" class="btn" href="projects.html"><!--NV:index.t7-->View Our Projects &rarr;<!--/NV:index.t7--></a>
+          <a data-nv-href="index.a2" class="btn btn-light" href="team.html"><!--NV:index.t8-->Meet the Team<!--/NV:index.t8--></a>
         </div>
         <br>
         <div class="socials">
           <!-- Replace the # with your real links -->
-          <a href="https://github.com/mnoumanhabib20" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/svg/icons/github.svg" alt="GitHub"></a>
-          <a href="https://www.linkedin.com/in/nomi233/" aria-label="LinkedIn"><img src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
-          <a href="#" aria-label="YouTube"><img src="assets/svg/icons/youtube.svg" alt="YouTube"></a>
-          <a href="#" aria-label="X"><img src="assets/svg/icons/x.svg" alt="X"></a>
+          <a data-nv-href="index.a3" href="https://github.com/mnoumanhabib20" target="_blank" rel="noopener" aria-label="GitHub"><img data-nv-alt="index.alt1" data-nv-src="index.i1" src="assets/svg/icons/github.svg" alt="GitHub"></a>
+          <a data-nv-href="index.a4" href="https://www.linkedin.com/in/nomi233/" aria-label="LinkedIn"><img data-nv-alt="index.alt2" data-nv-src="index.i2" src="assets/svg/icons/linkedin.svg" alt="LinkedIn"></a>
+          <a data-nv-href="index.a5" href="#" aria-label="YouTube"><img data-nv-alt="index.alt3" data-nv-src="index.i3" src="assets/svg/icons/youtube.svg" alt="YouTube"></a>
+          <a data-nv-href="index.a6" href="#" aria-label="X"><img data-nv-alt="index.alt4" data-nv-src="index.i4" src="assets/svg/icons/x.svg" alt="X"></a>
         </div>
       </div>
 
       <!-- The laptop is an animated SVG picture: it shows code being written and websites being tested -->
       <div class="hero-art">
-        <img class="orbit" src="assets/svg/hero-orbit.svg" alt="">
-        <img class="float f-dots" src="assets/svg/hero-dots.svg" alt="">
-        <img class="laptop" src="assets/svg/hero-laptop.svg" alt="Animated laptop showing code being written and websites being tested">
-        <img class="float f-browser" src="assets/svg/hero-browser.svg" alt="">
-        <img class="float f-badge" src="assets/svg/hero-badge.svg" alt="">
-        <img class="float f-cube" src="assets/svg/hero-cube.svg" alt="">
-        <img class="float f-gem" src="assets/svg/hero-gem.svg" alt="">
-        <img class="float f-star" src="assets/svg/hero-star.svg" alt="">
+        <img data-nv-src="index.i5" class="orbit" src="assets/svg/hero-orbit.svg" alt="">
+        <img data-nv-src="index.i6" class="float f-dots" src="assets/svg/hero-dots.svg" alt="">
+        <img data-nv-alt="index.alt5" data-nv-src="index.i7" class="laptop" src="assets/svg/hero-laptop.svg" alt="Animated laptop showing code being written and websites being tested">
+        <img data-nv-src="index.i8" class="float f-browser" src="assets/svg/hero-browser.svg" alt="">
+        <img data-nv-src="index.i9" class="float f-badge" src="assets/svg/hero-badge.svg" alt="">
+        <img data-nv-src="index.i10" class="float f-cube" src="assets/svg/hero-cube.svg" alt="">
+        <img data-nv-src="index.i11" class="float f-gem" src="assets/svg/hero-gem.svg" alt="">
+        <img data-nv-src="index.i12" class="float f-star" src="assets/svg/hero-star.svg" alt="">
       </div>
     </section><br>
     
      <!-- Left side: heading, text and button.  Right side: big group photo. -->
     <section class="section split">
       <div>
-        <h1>Our <span class="blue">Team</span></h1>
-        <p>Meet the amazing people behind NouVix. We are a small team of five students who love to code, design and solve real problems together.</p>
+        <h1><!--NV:index.t9-->Our<!--/NV:index.t9--> <span class="blue"><!--NV:index.t10-->Team<!--/NV:index.t10--></span></h1>
+        <p><!--NV:index.t11-->Meet the amazing people behind NouVix. We are a small team of<!--/NV:index.t11--> <!--NV:TEAMWORD-->five<!--/NV:TEAMWORD--> <!--NV:index.t12-->students who love to code, design and solve real problems together.<!--/NV:index.t12--></p>
         <!-- This button scrolls down to the members below -->
-        <a class="btn" href="team.html">Meet Our Members &rarr;</a>
+        <a data-nv-href="index.a7" class="btn" href="team.html"><!--NV:index.t13-->Meet Our Members &rarr;<!--/NV:index.t13--></a>
       </div>
       <div class="photo-frame glass">
         <!-- Put your group photo in assets/images/team/ with this same name -->
-        <img src="assets/images/team/group-photo.png" alt="Group photo of the NouVix team">
+        <img data-nv-alt="index.alt6" data-nv-src="index.i13" src="assets/images/team/group-photo.png" alt="Group photo of the NouVix team">
       </div>
     </section>
 
     <!-- ========== WHAT WE DO ========== -->
     <section class="section">
-      <h2 class="section-title">What We Do</h2>
-      <p class="subtitle">Three things NouVix is good at</p>
+      <h2 class="section-title"><!--NV:index.t14-->What We Do<!--/NV:index.t14--></h2>
+      <p class="subtitle"><!--NV:index.t15-->Three things NouVix is good at<!--/NV:index.t15--></p>
       <div class="grid-3">
         <div class="service glass">
-          <img src="assets/svg/icon-web.svg" alt="">
-          <h3>Web Apps</h3>
-          <p>Fast, responsive websites and web apps built with clean, simple code.</p>
+          <img data-nv-src="index.i14" src="assets/svg/icon-web.svg" alt="">
+          <h3><!--NV:index.t16-->Web Apps<!--/NV:index.t16--></h3>
+          <p><!--NV:index.t17-->Fast, responsive websites and web apps built with clean, simple code.<!--/NV:index.t17--></p>
         </div>
         <div class="service glass">
-          <img src="assets/svg/icon-ai.svg" alt="">
-          <h3>AI Products</h3>
-          <p>Smart tools powered by machine learning and data science ideas.</p>
+          <img data-nv-src="index.i15" src="assets/svg/icon-ai.svg" alt="">
+          <h3><!--NV:index.t18-->AI Products<!--/NV:index.t18--></h3>
+          <p><!--NV:index.t19-->Smart tools powered by machine learning and data science ideas.<!--/NV:index.t19--></p>
         </div>
         <div class="service glass">
-          <img src="assets/svg/icon-tools.svg" alt="">
-          <h3>Student Tools</h3>
-          <p>Useful apps for studying, attendance and everyday campus life.</p>
+          <img data-nv-src="index.i16" src="assets/svg/icon-tools.svg" alt="">
+          <h3><!--NV:index.t20-->Student Tools<!--/NV:index.t20--></h3>
+          <p><!--NV:index.t21-->Useful apps for studying, attendance and everyday campus life.<!--/NV:index.t21--></p>
         </div>
       </div>
     </section>
 
     <!-- ========== FEATURED PROJECTS (first three) ========== -->
     <section class="section">
-      <h2 class="section-title">Featured Projects</h2>
-      <p class="subtitle">A showcase of our recent work and creative ideas</p>
+      <h2 class="section-title"><!--NV:index.t22-->Featured Projects<!--/NV:index.t22--></h2>
+      <p class="subtitle"><!--NV:index.t23-->A showcase of our recent work and creative ideas<!--/NV:index.t23--></p>
       <div class="grid-3">
+      <!-- NOUVIX:FEATURED:START (admin.html rewrites this block) -->
 
       <article class="card glass">
         <div class="card-img">
@@ -162,16 +163,17 @@
           </div>
         </div>
       </article>
+      <!-- NOUVIX:FEATURED:END -->
       </div>
-      <div class="center"><a class="btn" href="projects.html">View All Projects &rarr;</a></div>
+      <div class="center"><a data-nv-href="index.a8" class="btn" href="projects.html"><!--NV:index.t24-->View All Projects &rarr;<!--/NV:index.t24--></a></div>
     </section>
 
     <!-- ========== CALL TO ACTION ========== -->
     <section class="section">
       <div class="cta glass">
-        <h2>Have an idea? Let's build it together.</h2>
-        <p>Tell us what you need and the NouVix team will get back to you.</p>
-        <a class="btn" href="contact.html">Contact Us</a>
+        <h2><!--NV:index.t25-->Have an idea? Let's build it together.<!--/NV:index.t25--></h2>
+        <p><!--NV:index.t26-->Tell us what you need and the NouVix team will get back to you.<!--/NV:index.t26--></p>
+        <a data-nv-href="index.a9" class="btn" href="contact.html"><!--NV:index.t27-->Contact Us<!--/NV:index.t27--></a>
       </div>
     </section>
   </main>
@@ -182,14 +184,14 @@
        We use two pictures: a wide one for computers and a tall one for phones. -->
   <footer class="footer">
     <div class="footer-box footer-desktop">
-      <object data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
+      <object data-nv-data="g.footer.d1" data="assets/svg/footer-desktop.svg" type="image/svg+xml" aria-label="NouVix footer">
         <p class="footer-fallback">&copy; 2026 NouVix |
           <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
           <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
       </object>
     </div>
     <div class="footer-box footer-mobile">
-      <object data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
+      <object data-nv-data="g.footer.d2" data="assets/svg/footer-mobile.svg" type="image/svg+xml" aria-label="NouVix footer">
         <p class="footer-fallback">&copy; 2026 NouVix |
           <a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="team.html">Team</a> |
           <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a></p>
